@@ -3,7 +3,12 @@
     "target": "esnext",
     "module": "esnext",
     // Search under node_modules for non-relative imports.
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    // TypeScript 6 no longer infers rootDir from the input files; ts-jest and
+    // ts-node compile files outside `include`, so pin it to the repo root.
+    "rootDir": ".",
+    // TypeScript 6 no longer auto-includes every @types/* package.
+    "types": ["jest", "node"],
     // Enable strictest settings like strictNullChecks & noImplicitAny.
     "strict": true,
     // Disallow features that require cross-file information for emit.
@@ -28,7 +33,8 @@
       // compilerOptions specified here will override those declared above,
       // but *only* in ts-node.
       "lib": ["esnext"],
-      "module": "commonjs",
+      "module": "nodenext",
+      "moduleResolution": "nodenext",
       "target": "esnext",
 
       "esModuleInterop": true,
