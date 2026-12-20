@@ -2,6 +2,7 @@
 import { RefObject } from 'preact';
 import * as JSXDom from 'jsx-dom';
 import { clsx } from 'clsx';
+import makeSvgIdsUnique from './makeSvgIdsUnique';
 
 /**
  * A custom hook that renders "mermaid code blocks" into actual mermaid
@@ -71,6 +72,10 @@ export default function useMermaidDiagrams(
           );
           return;
         }
+        // Mermaid reuses internal IDs (e.g. arrowhead markers) across diagrams.
+        // Make them unique so that this copy doesn't borrow another copy's
+        // markers (the print copy would otherwise get the dark-mode arrowheads).
+        makeSvgIdsUnique(svgEl);
         // Make diagrams a bit more accessible to screen readers.
         // Based on pattern 11 from: https://www.deque.com/blog/creating-accessible-svgs/
         svgEl.setAttribute('role', 'img');
