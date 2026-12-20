@@ -109,7 +109,7 @@ For individual checks:
 - `npm run test:js -- --runInBand` runs the JavaScript tests.
 - `npm run build:js` builds the production bundle.
 
-ESLint stays on version 9 while `eslint-config-preact` requires it, and TypeScript stays on version 5.9 for compatibility with the test/build tools. Check peer dependencies before upgrading either to a new major version.
+ESLint stays on version 9 while `eslint-config-preact` requires it, and TypeScript stays on version 6.0 because `typescript-eslint` (<6.1) and `ts-jest` (<7) don't support TypeScript 7 yet, and `ts-loader` 10 requires it (so `ts-loader` stays on 9). Check peer dependencies before upgrading either to a new major version.
 
 ### Adding new subthemes
 
