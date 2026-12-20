@@ -25,7 +25,12 @@ const soft_yellow = '#e6db74';
 const orange = '#f6aa11';
 const white = '#ffffff';
 
-const monokai_rouge_style: RougeVarsType = {
+// Classes added to `ROUGE_CLASS_NAMES` after this theme was written. They reuse
+// the style of their closest parent class (as Rouge's CSS would inherit it).
+type AddedClasses =
+  'ch' | 'cpf' | 'gl' | 'sa' | 'dl' | 'l' | 'ld' | 'py' | 'fm' | 'vm';
+
+const monokai_base_style: Omit<RougeVarsType, AddedClasses> = {
   cm: {
     // Comment::Multiline
     color: dimgrey,
@@ -299,5 +304,19 @@ const monokai_rouge_style: RougeVarsType = {
     color: white,
     'background-color': 'rgb(35, 37, 41)',
   },
+};
+
+const monokai_rouge_style: RougeVarsType = {
+  ...monokai_base_style,
+  ch: monokai_base_style.cm,
+  cpf: monokai_base_style.cp,
+  gl: monokai_base_style.go,
+  sa: monokai_base_style.s,
+  dl: monokai_base_style.s,
+  l: monokai_base_style.m,
+  ld: monokai_base_style.m,
+  py: monokai_base_style.nx,
+  fm: monokai_base_style.nf,
+  vm: monokai_base_style.nv,
 };
 export default monokai_rouge_style;

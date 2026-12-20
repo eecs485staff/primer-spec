@@ -8,6 +8,8 @@ $ROUGE_CLASSES: (
   cs, // Comment::Special
   cd, // Comment
   c,  // Comment
+  ch,  // Comment::Hashbang
+  cpf,  // Comment::PreprocFile
 
   err, // Error
   gd, // Generic::Deleted
@@ -20,6 +22,7 @@ $ROUGE_CLASSES: (
   gs, // Generic::Strong
   gu, // Generic::Subheading
   gt, // Generic::Traceback
+  gl, // Generic::Lineno
 
   kc, // Keyword::Constant
   kd, // Keyword::Declaration
@@ -51,6 +54,10 @@ $ROUGE_CLASSES: (
   s1, // Literal::String::Single
   ss, // Literal::String::Symbol
   s,  // Literal::String
+  sa, // Literal::String::Affix
+  dl, // Literal::String::Delimiter
+  l,  // Literal
+  ld, // Literal::Date
 
   na, // Name::Attribute
   bp, // Name::Builtin::Pseudo
@@ -69,6 +76,9 @@ $ROUGE_CLASSES: (
   vi, // Name::Variable::Instance
   nv, // Name::Variable
   nx, // Name::Other
+  py, // Name::Property
+  fm, // Name::Function::Magic
+  vm, // Name::Variable::Magic
 
   ow, // Operator::Word
   o,  // Operator
