@@ -24,16 +24,16 @@
     "./src_js/main.tsx"
   ],
   "dependencies": {
-    "@sindresorhus/slugify": "^2.2.1",
-    "anchor-js": "^4.3.1",
-    "clsx": "^1.2.1",
+    "@sindresorhus/slugify": "^4.0.1",
+    "anchor-js": "^5.0.0",
+    "clsx": "^2.1.1",
     "jsx-dom": "^8.1.6",
-    "pig-latinizer": "^1.0.6",
-    "preact": "^10.29.8"
+    "pig-latinizer": "^2.0.0",
+    "preact": "^11.3.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
-    "@types/anchor-js": "^4.2.1",
+    "@types/anchor-js": "^5.0.3",
     "@types/fs-extra": "^11.0.4",
     "@types/jest": "^30.0.0",
     "@types/listr": "^0.14.10",
@@ -48,7 +48,7 @@
     "eslint-plugin-jest": "^29.16.6",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-prettier": "^5.5.6",
-    "execa": "^5.1.1",
+    "execa": "^10.2.1",
     "fs-extra": "^11.4.0",
     "jest": "^30.5.1",
     "jest-environment-jsdom": "^30.5.1",
@@ -62,7 +62,7 @@
     "webpack": "^5.111.0",
     "webpack-bundle-analyzer": "^5.3.3",
     "webpack-cli": "^7.2.3",
-    "yargs": "^17.7.3"
+    "yargs": "^18.2.1"
   },
   "private": true,
   "engines": {

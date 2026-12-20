@@ -57,7 +57,9 @@ function Sitemap(props: {
 
   return (
     <details
-      role="navigation"
+      // Preact 11's types only allow role="group" on <details>. Keep emitting
+      // role="navigation" so the generated HTML stays backwards compatible.
+      {...({ role: 'navigation' } as object)}
       aria-label={Config.SITEMAP_LABEL ?? 'Sitemap'}
       open={props.sitemap.rootPage.current ? undefined : true}
     >

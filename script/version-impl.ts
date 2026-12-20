@@ -1,9 +1,10 @@
-import execa from 'execa';
+import { execa } from 'execa';
 import fs from 'fs-extra';
 import Listr from 'listr';
 import path from 'path';
 import semver from 'semver';
 import yargs from 'yargs';
+import { hideBin } from 'yargs/helpers';
 
 const ROOT_PATH = path.resolve(__dirname, '../');
 const VERSION_FILEPATH = path.resolve(ROOT_PATH, 'VERSION');
@@ -47,7 +48,7 @@ function freezeAssetsForVersion(version_str: string) {
   ]);
 }
 
-yargs
+yargs(hideBin(process.argv))
   .scriptName('version')
   .command(
     'bump <release_type>',
@@ -161,4 +162,5 @@ yargs
   )
   .help()
   .version(false)
-  .demandCommand().argv;
+  .demandCommand()
+  .parse();
