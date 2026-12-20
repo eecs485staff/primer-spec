@@ -50,7 +50,7 @@ export default {
   '--code-block-border-color': CODE_BORDER_COLOR,
   '--code-block-header-bg-color': CODE_BG_COLOR,
   '--code-block-bg-color': 'rgb(13, 17, 23)',
-  '--code-block-line-number-color': '#484f58',
+  '--code-block-line-number-color': '#848d97',
   '--code-block-highlight-bg-color': 'rgba(187, 128, 9, 0.15)',
   '--code-block-highlight-shadow-color': 'rgba(187, 128, 9, 0.4)',
   '--code-block-button-color': MAIN_TEXT_COLOR,

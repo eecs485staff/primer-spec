@@ -574,7 +574,9 @@ body,
   }
 
   kbd {
-    color: var(--tt-text-color, #24292f);
+    // Pair the text color with the background it sits on. (--tt-text-color is
+    // for tooltips, which have a different background, e.g. in Xcode Civic.)
+    color: var(--main-table-pre-text-color, #24292f);
     background-color: var(--main-table-pre-bg-color, #f6f8fa);
     border: solid 1px var(--kbd-border-color);
     border-bottom-color: var(--kbd-border-color);
@@ -846,7 +848,9 @@ div.primer-spec-callout {
     }
   }
 
-  &:hover .primer-spec-zeroclipboard-container {
+  &:hover .primer-spec-zeroclipboard-container,
+  // Keep the copy button reachable for keyboard users
+  .primer-spec-zeroclipboard-container:focus-within {
     opacity: 1;
   }
 }
