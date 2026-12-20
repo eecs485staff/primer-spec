@@ -8,7 +8,7 @@ import * as JSXDom from 'jsx-dom';
  * @param mainElRef A ref to the `<main>` element from MainContent
  */
 export default function useMermaidDiagrams(
-  mainElRef: RefObject<HTMLElement>,
+  mainElRef: RefObject<HTMLElement | null>,
   isDarkModeEnabled: boolean,
 ): () => void {
   if (!mainElRef.current) {
