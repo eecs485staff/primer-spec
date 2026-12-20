@@ -12,7 +12,7 @@ import {
 import Storage from '../../utils/Storage';
 
 type PropsType = {
-  sidebarRef: RefObject<HTMLElement>;
+  sidebarRef: RefObject<HTMLElement | null>;
 };
 
 type ResizeDataType = {
@@ -161,7 +161,7 @@ function getInitialResizeData(): ResizeDataType {
   };
 }
 
-function getCurrentSidebarWidth(sidebarRef: RefObject<HTMLElement>) {
+function getCurrentSidebarWidth(sidebarRef: RefObject<HTMLElement | null>) {
   return sidebarRef.current?.offsetWidth ?? null;
 }
 
