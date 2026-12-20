@@ -21,7 +21,7 @@ import { createEnhancedCodeBlock } from './createEnhancedCodeBlock';
  * @param mainElRef A ref to the `<main>` element from MainContent
  */
 export default function useEnhancedCodeBlocks(
-  mainElRef: RefObject<HTMLElement>,
+  mainElRef: RefObject<HTMLElement | null>,
 ): () => void {
   if (!mainElRef.current) {
     throw new Error(
