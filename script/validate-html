@@ -1,28 +1,12 @@
-#!/usr/bin/env ruby
-# frozen_string_literal: true
+#!/bin/sh
 
-require 'w3c_validators'
+set -e
 
-def validator(file)
-  extension = File.extname(file)
-  case extension
-  when '.html'
-    W3CValidators::NuValidator.new
-  when '.css'
-    W3CValidators::CSSValidator.new
-  end
-end
+cd "$(dirname "$0")/.."
 
-def validate(file)
-  puts "Checking #{file}..."
-
-  path = File.expand_path "../_site/#{file}", __dir__
-  results = validator(file).validate_file(path)
-
-  return puts 'Valid!' if results.errors.empty?
-
-  results.errors.each { |err| puts err.to_s }
-  exit 1
-end
-
-validate 'index.html'
+# Checks that the built site's HTML is well-formed (see .htmlvalidate.json for
+# the rules). Runs locally, so it doesn't depend on any external service.
+#
+# report.html is the webpack bundle analyzer report, not part of the site.
+find _site -name '*.html' ! -name 'report.html' -print0 \
+  | xargs -0 npx --no-install html-validate
