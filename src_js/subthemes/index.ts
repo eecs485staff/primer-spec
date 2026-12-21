@@ -1,4 +1,7 @@
-import { REGISTERED_SUBTHEMES as Subthemes } from './RegisteredSubthemes';
+import {
+  REGISTERED_SUBTHEMES as Subthemes,
+  SUBTHEME_ALIASES,
+} from './RegisteredSubthemes';
 import RegisteredSubthemeType from './Subtheme';
 import Storage from '../utils/Storage';
 import Config from '../Config';
@@ -111,6 +114,9 @@ function getStoredSubtheme() {
 }
 
 function verifySubthemeName(name: string) {
+  if (name && !Subthemes[name] && SUBTHEME_ALIASES[name]) {
+    name = SUBTHEME_ALIASES[name];
+  }
   if (name && Subthemes[name]) {
     return name;
   }

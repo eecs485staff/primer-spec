@@ -7,7 +7,6 @@ import modern_theme from './definitions/modern.theme';
 import slate_theme from './definitions/slate.theme';
 import harbor_theme from './definitions/harbor.theme';
 import ember_theme from './definitions/ember.theme';
-import xcode_civic_theme from './definitions/xcode_civic.theme';
 
 export interface RegisteredSubthemes {
   [name: string]: Subtheme;
@@ -20,12 +19,16 @@ export const REGISTERED_SUBTHEMES = {
   harbor: createSubtheme('harbor', 'Harbor', harbor_theme),
   ember: createSubtheme('ember', 'Ember', ember_theme),
   modern: createSubtheme('modern', 'Modern', modern_theme),
-  'xcode-civic': createSubtheme(
-    'xcode-civic',
-    'Xcode Civic',
-    xcode_civic_theme,
-  ),
 } as RegisteredSubthemes;
+
+/**
+ * Names of retired subthemes, mapped to the subtheme that replaces them.
+ * Sites (and visitors' saved preferences) that still refer to a retired name
+ * get the replacement instead. Aliases are not shown in the theme picker.
+ */
+export const SUBTHEME_ALIASES: { [retired_name: string]: string } = {
+  'xcode-civic': 'harbor',
+};
 
 export function registerNewSubtheme(
   name: string,
