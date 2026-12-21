@@ -615,6 +615,16 @@ body,
   }
 }
 
+// Underline links in the page content, so that they don't rely on color alone
+// to stand out from the surrounding text (WCAG 1.4.1, "Use of Color").
+// Heading permalink icons (".anchor"), buttons (".btn") and the like are left
+// alone.
+.markdown-body a[href]:not(.anchor):not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
 // The dotted underline underneath abbreviations are really close to the
 // text by default. On "modern" browsers, we can control the underline offset.
 // Kramdown docs for using abbreviations: https://kramdown.gettalong.org/quickref.html#abbreviations
