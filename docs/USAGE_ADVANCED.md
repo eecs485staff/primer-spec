@@ -373,7 +373,7 @@ Primer Spec supports the following site configuration options:
 
 Specify the default subtheme name. This subtheme will be applied for first-time site visitors. Defaults to `default`.
 
-Built-in subtheme names: `default` (shown as "Primer"), `bella`, `slate`, `modern` and `xcode-civic`.
+Built-in subtheme names: `default` (shown as "Primer"), `bella`, `slate`, `ember`, `modern` and `xcode-civic`.
 
 #### `defaultSubthemeMode`: String
 
