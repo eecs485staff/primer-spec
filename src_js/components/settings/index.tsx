@@ -104,7 +104,7 @@ export default function Settings(props: PropsType): h.JSX.Element | null {
                 {subtheme.label}
                 {props.newSubthemeNames?.includes(subtheme.name) ? (
                   <span class="primer-spec-new-badge">
-                    <Sparkle />
+                    <Sparkle persistent />
                     <span class="primer-spec-visually-hidden"> (new)</span>
                   </span>
                 ) : null}

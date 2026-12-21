@@ -19,12 +19,22 @@ function Star(props: { class: string }): h.JSX.Element {
 /**
  * A small, decorative pair of sparkles used to mark something as new. Every few
  * seconds the main star gives one quick turn while a smaller star twinkles in
- * and out, then both rest. The animation is disabled for users who prefer
- * reduced motion. Provide an accessible description separately.
+ * and out. By default the stars then fade away, and after about a minute they
+ * stay hidden; a `persistent` sparkle never fades or stops, so use it only
+ * where the marker is dismissed some other way. The animation is disabled for
+ * users who prefer reduced motion. Provide an accessible description
+ * separately.
  */
-export default function Sparkle(): h.JSX.Element {
+export default function Sparkle(props: {
+  persistent?: boolean;
+}): h.JSX.Element {
   return (
-    <span class="primer-spec-sparkle" aria-hidden="true">
+    <span
+      class={`primer-spec-sparkle${
+        props.persistent ? ' primer-spec-sparkle-persistent' : ''
+      }`}
+      aria-hidden="true"
+    >
       <Star class="primer-spec-sparkle-main" />
       <Star class="primer-spec-sparkle-a" />
     </span>

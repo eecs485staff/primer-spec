@@ -1027,8 +1027,34 @@ $color-mode-opposites: (
   }
 }
 
+// A persistent sparkle stays visible and keeps repeating its quick turn, since
+// whatever shows it takes it away when it is no longer relevant.
+.primer-spec-sparkle-persistent {
+  .primer-spec-sparkle-main {
+    animation: primer-spec-sparkle-turn-persistent 8s ease-in-out infinite;
+  }
+
+  .primer-spec-sparkle-a {
+    animation: primer-spec-sparkle-twinkle 8s ease-in-out infinite both;
+  }
+}
+
+@keyframes primer-spec-sparkle-turn-persistent {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  6% {
+    transform: scale(1.15) rotate(90deg);
+  }
+  12%,
+  100% {
+    transform: scale(1) rotate(180deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .primer-spec-sparkle-star {
+  .primer-spec-sparkle-star,
+  .primer-spec-sparkle-persistent .primer-spec-sparkle-star {
     animation: none;
   }
   // Without the animation, the small star would just sit there. (The main star
