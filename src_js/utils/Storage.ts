@@ -15,6 +15,12 @@ window.addEventListener('storage', (e: StorageEvent) => {
 
 const local_storage_available = isStorageAvailable('localStorage');
 
+// Fallback used when localStorage is unavailable (for instance, a sandboxed
+// iframe, a browser with storage blocked, or some private-browsing modes).
+// Values last only until the page is reloaded, but this keeps app state
+// (such as the selected subtheme) consistent while the page is open.
+const in_memory_storage = new Map<string, string>();
+
 export default {
   /**
    * Get an item persisted in local storage by key. These values are typically
@@ -23,7 +29,9 @@ export default {
    * Use in conjunction with `Storage.set()`.
    */
   get(key: string): string | null {
-    return local_storage_available ? window.localStorage.getItem(key) : null;
+    return local_storage_available
+      ? window.localStorage.getItem(key)
+      : (in_memory_storage.get(key) ?? null);
   },
 
   /**
@@ -35,6 +43,8 @@ export default {
   set(key: string, value: string): void {
     if (local_storage_available) {
       window.localStorage.setItem(key, value);
+    } else {
+      in_memory_storage.set(key, value);
     }
   },
 
