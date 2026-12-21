@@ -124,6 +124,8 @@ export const ROUGE_CLASS_NAMES = [
   'cs', // Comment::Special
   'cd', // Comment
   'c', // Comment
+  'ch', // Comment::Hashbang
+  'cpf', // Comment::PreprocFile
 
   'err', // Error
   'gd', // Generic::Deleted
@@ -136,6 +138,7 @@ export const ROUGE_CLASS_NAMES = [
   'gs', // Generic::Strong
   'gu', // Generic::Subheading
   'gt', // Generic::Traceback
+  'gl', // Generic::Lineno
 
   'kc', // Keyword::Constant
   'kd', // Keyword::Declaration
@@ -167,6 +170,10 @@ export const ROUGE_CLASS_NAMES = [
   's1', // Literal::String::Single
   'ss', // Literal::String::Symbol
   's', // Literal::String
+  'sa', // Literal::String::Affix
+  'dl', // Literal::String::Delimiter
+  'l', // Literal
+  'ld', // Literal::Date
 
   'na', // Name::Attribute
   'bp', // Name::Builtin::Pseudo
@@ -181,6 +188,9 @@ export const ROUGE_CLASS_NAMES = [
   'nn', // Name::Namespace
   'nt', // Name::Tag
   'nx', // Name::Other
+  'py', // Name::Property
+  'fm', // Name::Function::Magic
+  'vm', // Name::Variable::Magic
   'vc', // Name::Variable::Class
   'vg', // Name::Variable::Global
   'vi', // Name::Variable::Instance

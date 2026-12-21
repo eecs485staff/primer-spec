@@ -1,300 +1,324 @@
 import { RougeVarsType } from '../Subtheme';
 
+// Based on Rouge's `github.light` theme (Primer color primitives). Generated with:
+//   gem install rouge -v 5.1.0 && rougify style github.light
+// then converted to the class list in `ROUGE_CLASS_NAMES`.
+// Local adjustments to the upstream theme:
+//  - `gr` (Generic::Error) is a visible red; upstream uses near-white text.
+//  - Comment-colored text is `#6a727c` (upstream `#6e7781`) so that it also
+//    passes AA (4.5:1) on the `#f6f8fa` background of non-enhanced code blocks.
+//  - `gp`/`go` (console prompt/output) use the comment color so they stay
+//    distinguishable; upstream leaves them unstyled.
+
 const default_rouge_style: RougeVarsType = {
   cm: {
     // Comment::Multiline
-    color: '#999988',
-    'font-style': 'italic',
+    color: '#6a727c',
   },
   cp: {
     // Comment::Preproc
-    color: '#999999',
-    'font-weight': 'bold',
+    color: '#6a727c',
   },
   c1: {
     // Comment::Single
-    color: '#999988',
-    'font-style': 'italic',
+    color: '#6a727c',
   },
   cs: {
     // Comment::Special
-    color: '#999999',
-    'font-weight': 'bold',
-    'font-style': 'italic',
+    color: '#6a727c',
   },
   cd: {
     // Comment
-    color: '#999988',
-    'font-style': 'italic',
+    color: '#6a727c',
   },
   c: {
     // Comment
-    color: '#999988',
-    'font-style': 'italic',
+    color: '#6a727c',
   },
-
+  ch: {
+    // Comment::Hashbang
+    color: '#6a727c',
+  },
+  cpf: {
+    // Comment::PreprocFile
+    color: '#6a727c',
+  },
   err: {
     // Error
-    color: '#a61717',
-    'background-color': '#e3d2d2',
+    color: '#f6f8fa',
+    'background-color': '#82071e',
   },
   gd: {
     // Generic::Deleted
-    color: '#000000',
-    'background-color': '#ffdddd',
+    color: '#82071e',
+    'background-color': '#ffebe9',
   },
   ge: {
     // Generic::Emph
-    color: '#000000',
+    color: '#24292f',
     'font-style': 'italic',
   },
   gr: {
     // Generic::Error
-    color: '#aa0000',
+    color: '#82071e',
   },
   gh: {
     // Generic::Heading
-    color: '#999999',
+    color: '#0550ae',
+    'font-weight': 'bold',
   },
   gi: {
     // Generic::Inserted
-    color: '#000000',
-    'background-color': '#ddffdd',
+    color: '#116329',
+    'background-color': '#dafbe1',
   },
   go: {
     // Generic::Output
-    color: '#888888',
+    color: '#6a727c',
   },
   gp: {
     // Generic::Prompt
-    color: '#555555',
+    color: '#6a727c',
   },
   gs: {
     // Generic::Strong
+    color: '#24292f',
     'font-weight': 'bold',
   },
   gu: {
     // Generic::Subheading
-    color: '#aaaaaa',
+    color: '#0550ae',
+    'font-weight': 'bold',
   },
   gt: {
     // Generic::Traceback
-    color: '#aa0000',
+    color: '#6a727c',
   },
-
+  gl: {
+    // Generic::Lineno
+    color: '#6a727c',
+  },
   kc: {
     // Keyword::Constant
-    color: '#000000',
-    'font-weight': 'bold',
+    color: '#0550ae',
   },
   kd: {
     // Keyword::Declaration
-    color: '#000000',
-    'font-weight': ' bold',
+    color: '#cf222e',
   },
   kn: {
     // Keyword::Namespace
-    color: '#000000',
-    'font-weight': 'bold',
+    color: '#cf222e',
   },
   kp: {
     // Keyword::Pseudo
-    color: '#000000',
-    'font-weight': 'bold',
+    color: '#cf222e',
   },
   kr: {
     // Keyword::Reserved
-    color: '#000000',
-    'font-weight': 'bold',
+    color: '#cf222e',
   },
   kt: {
     // Keyword::Type
-    color: '#445588',
-    'font-weight': 'bold',
+    color: '#cf222e',
   },
   kv: {
     // Keyword
-    color: '#000000',
-    'font-weight': 'bold',
+    color: '#cf222e',
   },
   k: {
     // Keyword
-    color: '#000000',
-    'font-weight': 'bold',
+    color: '#cf222e',
   },
-
   mf: {
     // Literal::Number::Float
-    color: '#009999',
+    color: '#0550ae',
   },
   mh: {
     // Literal::Number::Hex
-    color: '#009999',
+    color: '#0550ae',
   },
   il: {
     // Literal::Number::Integer::Long
-    color: '#009999',
+    color: '#0550ae',
   },
   mi: {
     // Literal::Number::Integer
-    color: '#009999',
+    color: '#0550ae',
   },
   mo: {
     // Literal::Number::Oct
-    color: '#009999',
+    color: '#0550ae',
   },
   mb: {
     // Literal::Number
-    color: '#009999',
+    color: '#0550ae',
   },
   mx: {
     // Literal::Number
-    color: '#009999',
+    color: '#0550ae',
   },
   m: {
     // Literal::Number
-    color: '#009999',
+    color: '#0550ae',
   },
-
   sb: {
     // Literal::String::Backtick
-    color: '#d14',
+    color: '#0550ae',
   },
   sc: {
     // Literal::String::Char
-    color: '#d14',
+    color: '#0a3069',
   },
   sd: {
     // Literal::String::Symbol
-    color: '#d14',
+    color: '#0a3069',
   },
   s2: {
     // Literal::String::Double
-    color: '#d14',
+    color: '#0a3069',
   },
   se: {
     // Literal::String::Escape
-    color: '#d14',
+    color: '#0a3069',
   },
   sh: {
     // Literal::String::Heredoc
-    color: '#d14',
+    color: '#0a3069',
   },
   si: {
     // Literal::String::Interpol
-    color: '#d14',
+    color: '#24292f',
   },
   sx: {
     // Literal::String::Other
-    color: '#d14',
+    color: '#0a3069',
   },
   sr: {
     // Literal::String::Regex
-    color: '#009926',
+    color: '#116329',
   },
   s1: {
     // Literal::String::Single
-    color: '#d14',
+    color: '#0a3069',
   },
   ss: {
     // Literal::String::Symbol
-    color: '#990073',
+    color: '#0a3069',
   },
   s: {
     // Literal::String
-    color: '#d14',
+    color: '#0a3069',
   },
-
+  sa: {
+    // Literal::String::Affix
+    color: '#0a3069',
+  },
+  dl: {
+    // Literal::String::Delimiter
+    color: '#0a3069',
+  },
+  l: {
+    // Literal
+    color: '#0550ae',
+  },
+  ld: {
+    // Literal::Date
+    color: '#0550ae',
+  },
   na: {
     // Name::Attribute
-    color: '#008080',
+    color: '#116329',
   },
   bp: {
     // Name::Builtin::Pseudo
-    color: '#999999',
+    color: '#0550ae',
   },
   nb: {
     // Name::Builtin
-    color: '#0086B3',
+    color: '#953800',
   },
   nc: {
     // Name::Class
-    color: '#445588',
-    'font-weight': 'bold',
+    color: '#953800',
   },
   no: {
     // Name::Constant
-    color: '#008080',
+    color: '#953800',
   },
   nd: {
     // Name::Decorator
-    color: '#3c5d5d',
-    'font-weight': 'bold',
+    color: '#8250df',
   },
   ni: {
     // Name::Entity
-    color: '#800080',
+    color: '#24292f',
   },
   ne: {
     // Name::Exception
-    color: '#990000',
-    'font-weight': 'bold',
+    color: '#0550ae',
   },
   nf: {
     // Name::Function
-    color: '#990000',
-    'font-weight': 'bold',
+    color: '#8250df',
   },
   nl: {
     // Name::Label
-    color: '#990000',
-    'font-weight': 'bold',
+    color: '#0550ae',
   },
   nn: {
     // Name::Namespace
-    color: '#555555',
+    color: '#953800',
   },
   nt: {
     // Name::Tag
-    color: '#000080',
+    color: '#116329',
   },
-  nx: {
-    // Name::Other
-    color: '#000000',
+  nx: {}, // Name::Other: unstyled upstream (inherits text color)
+  py: {
+    // Name::Property
+    color: '#0550ae',
+  },
+  fm: {
+    // Name::Function::Magic
+    color: '#8250df',
+  },
+  vm: {
+    // Name::Variable::Magic
+    color: '#0550ae',
   },
   vc: {
     // Name::Variable::Class
-    color: '#008080',
+    color: '#0550ae',
   },
   vg: {
     // Name::Variable::Global
-    color: '#008080',
+    color: '#0550ae',
   },
   vi: {
     // Name::Variable::Instance
-    color: '#008080',
+    color: '#0550ae',
   },
   nv: {
-    // Name::Variable::Instance
-    color: '#008080',
+    // Name::Variable
+    color: '#0550ae',
   },
-
   ow: {
     // Operator::Word
-    color: '#000000',
-    'font-weight': 'bold',
+    color: '#0550ae',
   },
   o: {
     // Operator
-    color: '#000000',
-    'font-weight': 'bold',
+    color: '#0550ae',
   },
   w: {
     // Text::Whitespace
-    color: '#bbbbbb',
+    color: '#24292f',
   },
   txt: {
-    'background-color': '#f8f8f8',
+    // Text
+    color: '#24292f',
+    'background-color': '#f6f8fa',
   },
 };
 export default default_rouge_style;
