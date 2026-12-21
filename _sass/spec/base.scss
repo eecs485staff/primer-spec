@@ -402,7 +402,7 @@ div[class^='primer-spec-toc-'],
   overflow: auto;
 
   .primer-spec-brand a {
-    color: rgb(170, 167, 167);
+    color: var(--main-blockquote-text-color);
     font-size: small;
   }
 
