@@ -3,12 +3,14 @@ import common_dark_theme_colors from './common_dark_theme_colors';
 
 const MODERN_PRIMARY_COLOR = 'rgb(41, 82, 91)';
 const MODERN_SPECIAL_COLOR = 'rgb(229, 214, 204)';
-const MODERN_SIDEBAR_CONTRAST_COLOR = 'rgb(114, 202, 195)';
-const MODERN_MAIN_LINK_COLOR = 'rgb(233, 114, 110)';
+const MODERN_SIDEBAR_CONTRAST_COLOR = 'rgb(120, 206, 199)';
+const MODERN_MAIN_LINK_COLOR = '#c9453f'; // 4.77:1 on white
+const MODERN_DARK_MAIN_LINK_COLOR = 'rgb(233, 114, 110)';
 
 const MODERN_DARK_HEADING_COLOR = 'rgb(79, 205, 196)';
 const MODERN_DARK_SPECIAL_COLOR = 'rgb(242, 224, 213)';
 const MODERN_DARK_SIDEBAR_BG_COLOR = 'rgb(22, 60, 60)';
+const MODERN_DARK_RESIZE_HANDLE_COLOR = '#339494'; // 4.7:1 on the main bg
 
 const modern_theme_vars: SubthemeDefinitionType = {
   light: {
@@ -52,11 +54,11 @@ const modern_theme_vars: SubthemeDefinitionType = {
     '--sidebar-toc-section-link-color': 'white',
     '--sidebar-tt-active-text-color': MODERN_DARK_SIDEBAR_BG_COLOR,
 
-    '--sidebar-resize-handle': '#246161',
+    '--sidebar-resize-handle': MODERN_DARK_RESIZE_HANDLE_COLOR,
 
     '--main-heading-text-color': MODERN_DARK_HEADING_COLOR,
     '--main-heading-link-color': MODERN_DARK_HEADING_COLOR,
-    '--main-link-color': MODERN_MAIN_LINK_COLOR,
+    '--main-link-color': MODERN_DARK_MAIN_LINK_COLOR,
     '--hoverable-link-hover-color': '#fdf3f3', // lighten($MODERN_MAIN_LINK_COLOR, 30%)
 
     '--main-bg-color': 'rgb(28, 28, 30)',
