@@ -1,9 +1,7 @@
 import { Fragment, h } from 'preact';
+import { getProductionUrl } from '../utils/previewUrl';
 
 const PRIMER_SPEC_PREVIEW_HOSTNAME = 'preview.sesh.rs';
-const GITHUB_REPO_REGEX_FROM_PREVIEW_URL =
-  /^https:\/\/preview\.sesh\.rs\/previews\/([A-Za-z0-9_-]+)\/([A-Za-z0-9_-]+)\/\d+\/(.*)/;
-
 const HTML_DIFF_URL = 'https://services.w3.org/htmldiff';
 
 export function PreviewDiffButton() {
@@ -11,7 +9,7 @@ export function PreviewDiffButton() {
     return null;
   }
 
-  const productionUrl = getProductionUrl();
+  const productionUrl = getProductionUrl(window.location.href);
   if (!productionUrl) {
     return null;
   }
@@ -53,19 +51,6 @@ export function PreviewDiffButton() {
       </button>
     </Fragment>
   );
-}
-
-function getProductionUrl() {
-  const matches = window.location.href.match(
-    GITHUB_REPO_REGEX_FROM_PREVIEW_URL,
-  );
-  if (matches && matches.length >= 4) {
-    const org = matches[1];
-    const repo = matches[2];
-    const path = matches[3];
-    return `https://${org}.github.io/${repo}/${path}`;
-  }
-  return null;
 }
 
 function buildDiffUrl(publishedUrl: string) {
