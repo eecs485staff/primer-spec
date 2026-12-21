@@ -947,11 +947,13 @@ $color-mode-opposites: (
 }
 
 // A small, temporary "new" marker (see components/common/Sparkle.tsx): a star
-// that gives one quick turn, with a smaller star twinkling beside it, and then
-// rests for a few seconds before repeating. It keeps its motion short and
-// infrequent so it is noticeable without being distracting; it goes away when
-// the user opens Settings or after a few page loads (see newThemesBadge.ts).
-// Everything stays inside this box so nothing is clipped at the page edge.
+// that gives one quick turn, with a smaller star twinkling beside it. Both then
+// fade away for several seconds before reappearing, and after about a minute
+// the motion stops for good, with the stars hidden. Keeping the motion short
+// and infrequent makes it noticeable without being distracting. The marker
+// itself goes away when the user opens Settings or after a few page loads (see
+// newThemesBadge.ts). Everything stays inside this box so nothing is clipped at
+// the page edge.
 .primer-spec-sparkle {
   display: inline-block;
   position: relative;
@@ -968,12 +970,14 @@ $color-mode-opposites: (
   transform-origin: 50% 50%;
 }
 
+// Seven 8s cycles is just under a minute. `both` keeps the stars hidden before
+// the first cycle starts and after the last one ends.
 .primer-spec-sparkle-main {
   bottom: 0;
   left: 0;
   width: 75%;
   height: 75%;
-  animation: primer-spec-sparkle-turn 5s ease-in-out 12;
+  animation: primer-spec-sparkle-turn 8s ease-in-out 7 both;
 }
 
 .primer-spec-sparkle-a {
@@ -981,35 +985,42 @@ $color-mode-opposites: (
   right: 0;
   width: 40%;
   height: 40%;
-  animation: primer-spec-sparkle-twinkle 5s ease-in-out 12;
+  animation: primer-spec-sparkle-twinkle 8s ease-in-out 7 both;
 }
 
-// A quick, clear turn (about 1s), then rest for the remaining ~4s. Twelve
-// 5s cycles is one minute, after which all motion stops and the star rests.
+// Each cycle: grow in and turn (about 1s), hold briefly, fade out, then stay
+// hidden for the remaining ~5s.
 @keyframes primer-spec-sparkle-turn {
   0% {
-    transform: scale(1) rotate(0deg);
+    opacity: 0;
+    transform: scale(0.6) rotate(0deg);
   }
-  10% {
+  6% {
+    opacity: 1;
     transform: scale(1.15) rotate(90deg);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
   }
   20%,
   100% {
-    transform: scale(1) rotate(180deg);
+    opacity: 0;
+    transform: scale(0.6) rotate(180deg);
   }
 }
 
 @keyframes primer-spec-sparkle-twinkle {
   0%,
-  8% {
+  4% {
     opacity: 0;
     transform: scale(0) rotate(0deg);
   }
-  16% {
+  10% {
     opacity: 1;
     transform: scale(1) rotate(60deg);
   }
-  26%,
+  16%,
   100% {
     opacity: 0;
     transform: scale(0) rotate(120deg);
@@ -1020,7 +1031,8 @@ $color-mode-opposites: (
   .primer-spec-sparkle-star {
     animation: none;
   }
-  // Without the animation, the small star would just sit there.
+  // Without the animation, the small star would just sit there. (The main star
+  // stays as a static marker, since it never fades out.)
   .primer-spec-sparkle-a {
     display: none;
   }
@@ -1030,9 +1042,11 @@ $color-mode-opposites: (
   position: relative;
 
   > .primer-spec-sparkle {
+    // Sit just above and to the right of the icon, not on top of it, and clear
+    // of the page's top and right edges.
     position: absolute;
-    top: 0;
-    right: 0;
+    top: -0.6em;
+    right: -0.75em;
     font-size: 0.6em;
   }
 }
