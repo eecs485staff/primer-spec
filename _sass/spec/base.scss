@@ -583,7 +583,7 @@ body,
 
   kbd {
     // Pair the text color with the background it sits on. (--tt-text-color is
-    // for tooltips, which have a different background, e.g. in Xcode Civic.)
+    // for tooltips, which can have a different background.)
     color: var(--main-table-pre-text-color, #24292f);
     background-color: var(--main-table-pre-bg-color, #f6f8fa);
     border: solid 1px var(--kbd-border-color);

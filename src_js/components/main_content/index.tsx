@@ -62,10 +62,7 @@ export default function MainContent({
     default:
       should_use_dark_mode = false;
   }
-  if (
-    currentSubthemeName === 'xcode-civic' ||
-    currentSubthemeName === 'spooky'
-  ) {
+  if (currentSubthemeName === 'spooky') {
     should_use_dark_mode = true;
   }
   const mermaidDiagramsEffect = useCallback(useMermaidDiagrams, [innerHTML]);
