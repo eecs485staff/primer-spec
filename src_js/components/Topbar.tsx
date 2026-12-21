@@ -14,6 +14,8 @@ type PropsType = {
   isSmallScreen: boolean;
   showSidebarToggle: boolean;
   showSettingsToggle: boolean;
+  /** Mark the settings toggle with a sparkle (new themes are available). */
+  showSettingsSparkle?: boolean;
   sidebarShown: boolean;
   settingsShown: boolean;
   onActiveSectionOffsetChange: (height: number) => void;
@@ -80,8 +82,13 @@ export default function Topbar(props: PropsType): h.JSX.Element {
           // stay put when settings open and close.
           fixedWidthIcon
           onClick={props.onToggleSettings}
+          sparkle={props.showSettingsSparkle && !props.settingsShown}
           ariaLabel={
-            props.settingsShown ? 'Close settings pane' : 'Open settings pane'
+            props.settingsShown
+              ? 'Close settings pane'
+              : props.showSettingsSparkle
+                ? 'Open settings pane (new color themes available)'
+                : 'Open settings pane'
           }
         />
       </div>

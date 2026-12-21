@@ -945,3 +945,165 @@ $color-mode-opposites: (
     }
   }
 }
+
+// A small, temporary "new" marker (see components/common/Sparkle.tsx): a star
+// that gives one quick turn, with a smaller star twinkling beside it. Both then
+// fade away for several seconds before reappearing, and after about a minute
+// the motion stops for good, with the stars hidden. Keeping the motion short
+// and infrequent makes it noticeable without being distracting. The marker
+// itself goes away when the user opens Settings or after a few page loads (see
+// newThemesBadge.ts). Everything stays inside this box so nothing is clipped at
+// the page edge.
+.primer-spec-sparkle {
+  display: inline-block;
+  position: relative;
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.25em;
+  color: #e3a008; // Decorative gold.
+  pointer-events: none;
+}
+
+.primer-spec-sparkle-star {
+  position: absolute;
+  fill: currentColor;
+  transform-origin: 50% 50%;
+}
+
+// Seven 8s cycles is just under a minute. `both` keeps the stars hidden before
+// the first cycle starts and after the last one ends.
+.primer-spec-sparkle-main {
+  bottom: 0;
+  left: 0;
+  width: 75%;
+  height: 75%;
+  animation: primer-spec-sparkle-turn 8s ease-in-out 7 both;
+}
+
+.primer-spec-sparkle-a {
+  top: 0;
+  right: 0;
+  width: 40%;
+  height: 40%;
+  animation: primer-spec-sparkle-twinkle 8s ease-in-out 7 both;
+}
+
+// Each cycle: grow in and turn (about 1s), hold briefly, fade out, then stay
+// hidden for the remaining ~5s.
+@keyframes primer-spec-sparkle-turn {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(0deg);
+  }
+  6% {
+    opacity: 1;
+    transform: scale(1.15) rotate(90deg);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+  20%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6) rotate(180deg);
+  }
+}
+
+@keyframes primer-spec-sparkle-twinkle {
+  0%,
+  4% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1) rotate(60deg);
+  }
+  16%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(120deg);
+  }
+}
+
+// A persistent sparkle never rests: the main star spins steadily while
+// pulsing, and the small star twinkles back and forth, with no pause between
+// cycles. That's fine here because whatever shows it takes it away when it is no
+// longer relevant. (A four-point star looks the same every 90 degrees, so each
+// 2s cycle turns a quarter-turn and the loop is seamless.)
+.primer-spec-sparkle-persistent {
+  .primer-spec-sparkle-main {
+    animation: primer-spec-sparkle-spin-persistent 2s linear infinite;
+  }
+
+  .primer-spec-sparkle-a {
+    animation: primer-spec-sparkle-twinkle-persistent 2s ease-in-out infinite
+      both;
+  }
+}
+
+@keyframes primer-spec-sparkle-spin-persistent {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.2) rotate(45deg);
+  }
+  100% {
+    transform: scale(1) rotate(90deg);
+  }
+}
+
+@keyframes primer-spec-sparkle-twinkle-persistent {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primer-spec-sparkle-star,
+  .primer-spec-sparkle-persistent .primer-spec-sparkle-star {
+    animation: none;
+  }
+  // Without the animation, the small star would just sit there. (The main star
+  // stays as a static marker, since it never fades out.)
+  .primer-spec-sparkle-a {
+    display: none;
+  }
+}
+
+.primer-spec-has-sparkle {
+  position: relative;
+
+  > .primer-spec-sparkle {
+    // Overlap the icon's upper-right corner without covering it, and stay clear
+    // of the page's top and right edges.
+    position: absolute;
+    top: -0.3em;
+    right: -0.5em;
+    font-size: 0.6em;
+  }
+}
+
+.primer-spec-new-badge {
+  margin-left: 0.35em;
+}
+
+.primer-spec-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

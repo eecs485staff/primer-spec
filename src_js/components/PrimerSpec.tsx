@@ -16,6 +16,11 @@ import Settings from './settings';
 import Sidebar from './sidebar';
 import Topbar from './Topbar';
 import Storage from '../utils/Storage';
+import {
+  NEW_SUBTHEME_NAMES,
+  dismissNewThemesBadge,
+  recordPageLoadAndShouldShowNewThemesBadge,
+} from '../utils/newThemesBadge';
 
 type PropsType = { contentHTML: string };
 
@@ -39,6 +44,19 @@ export default function PrimerSpec(props: PropsType): h.JSX.Element {
   // applied, even when the configured or saved name is invalid.
   const [subtheme_name, setSubthemeName] = useState(getStoredSubthemeName);
   const [subtheme_mode, setSubthemeMode] = useState(Config.INIT_SUBTHEME_MODE);
+  // Temporarily draw attention to new subthemes. The announcement is decided
+  // once per page load. The sparkle on the settings button goes away as soon
+  // as the settings are opened; the marks next to the new subthemes stay while
+  // the settings are open and go away when they are closed.
+  const [show_new_themes_badge] = useState(
+    recordPageLoadAndShouldShowNewThemesBadge,
+  );
+  const [settings_sparkle_shown, setSettingsSparkleShown] = useState(
+    show_new_themes_badge,
+  );
+  const [new_theme_marks_shown, setNewThemeMarksShown] = useState(
+    show_new_themes_badge,
+  );
   const [sitemap_enabled, setSitemapEnabled] = useState(
     Config.INIT_SITEMAP_ENABLED,
   );
@@ -56,6 +74,14 @@ export default function PrimerSpec(props: PropsType): h.JSX.Element {
     // the settings pane is closed.
     if (main_content_visible) {
       mainElScrollPosition = { top: window.scrollY, left: window.scrollX };
+    }
+    if (!settings_shown && show_new_themes_badge) {
+      dismissNewThemesBadge();
+      setSettingsSparkleShown(false);
+    }
+    if (settings_shown) {
+      // The settings are being closed.
+      setNewThemeMarksShown(false);
     }
     setSettingsShown(!settings_shown);
   };
@@ -127,6 +153,7 @@ export default function PrimerSpec(props: PropsType): h.JSX.Element {
         isSmallScreen={is_small_screen}
         showSidebarToggle={!Config.DISABLE_SIDEBAR}
         showSettingsToggle={true}
+        showSettingsSparkle={settings_sparkle_shown}
         sidebarShown={sidebar_shown}
         settingsShown={settings_shown}
         onActiveSectionOffsetChange={setActiveSectionOffsetY}
@@ -150,6 +177,7 @@ export default function PrimerSpec(props: PropsType): h.JSX.Element {
         settingsShown={settings_shown}
         currentSubthemeName={subtheme_name}
         currentSubthemeMode={subtheme_mode}
+        newSubthemeNames={new_theme_marks_shown ? NEW_SUBTHEME_NAMES : []}
         onSubthemeNameChange={(name) => setTheme({ name })}
         onSubthemeModeChange={(mode) => setTheme({ mode })}
       />

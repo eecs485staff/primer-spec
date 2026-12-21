@@ -9,6 +9,7 @@ import {
 } from '../../utils/hooks/print';
 import usePrefersDarkMode from '../../utils/hooks/usePrefersDarkMode';
 import ThemePreview from './ThemePreview';
+import Sparkle from '../common/Sparkle';
 
 type PropsType = {
   isSmallScreen: boolean;
@@ -16,6 +17,8 @@ type PropsType = {
   settingsShown: boolean;
   currentSubthemeName: string;
   currentSubthemeMode: SubthemeModeSelectorType;
+  /** Subthemes to mark as new. */
+  newSubthemeNames?: ReadonlyArray<string>;
   onSubthemeNameChange: (newSubthemeName: string) => void;
   onSubthemeModeChange: (newSubthemeMode: SubthemeModeSelectorType) => void;
 };
@@ -99,6 +102,12 @@ export default function Settings(props: PropsType): h.JSX.Element | null {
                   }
                 />{' '}
                 {subtheme.label}
+                {props.newSubthemeNames?.includes(subtheme.name) ? (
+                  <span class="primer-spec-new-badge">
+                    <Sparkle persistent />
+                    <span class="primer-spec-visually-hidden"> (new)</span>
+                  </span>
+                ) : null}
               </div>
             </label>
           ))}
