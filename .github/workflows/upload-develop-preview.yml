@@ -22,7 +22,7 @@ jobs:
       - name: 💎 Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.0'
+          ruby-version: .ruby-version # single source of truth for the Ruby version
           bundler-cache: true
           cache-version: 0 # Increment this number if you need to re-download cached gems
 

@@ -77,6 +77,10 @@ export default function Topbar(props: PropsType): h.JSX.Element {
       <div id={SETTINGS_TOGGLE_ID} class={TOPBAR_BUTTON_CLASSNAME}>
         <InlineButton
           icon={props.settingsShown ? IconType.CLOSE : IconType.SETTINGS}
+          // The gear and close icons have different widths; keep the toggle
+          // from changing size so the buttons beside it (and the cursor)
+          // stay put when settings open and close.
+          fixedWidthIcon
           onClick={props.onToggleSettings}
           sparkle={props.showSettingsSparkle && !props.settingsShown}
           ariaLabel={

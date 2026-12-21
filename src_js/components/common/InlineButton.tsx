@@ -7,6 +7,11 @@ import { openExternalLink } from './openExternalLink';
 
 export type InlineButtonPropsType = {
   icon: IconType;
+  /**
+   * Render the icon with a fixed width, so that swapping it for another
+   * (fixed-width) icon doesn't shift the surrounding layout.
+   */
+  fixedWidthIcon?: boolean;
   floatRight?: boolean;
   /** Draw attention to the button with a small, temporary sparkle. */
   sparkle?: boolean;
@@ -33,7 +38,7 @@ export default function InlineButton(
         }
         aria-label={props.ariaLabel}
       >
-        <i class={props.icon} />
+        <i class={props.fixedWidthIcon ? `${props.icon} fa-fw` : props.icon} />
         {props.sparkle ? <Sparkle /> : null}
       </button>
     </Hoverable>
