@@ -1027,15 +1027,17 @@ $color-mode-opposites: (
   }
 }
 
-// A persistent sparkle stays visible and keeps repeating its quick turn, since
-// whatever shows it takes it away when it is no longer relevant.
+// A persistent sparkle never stops: it loops continuously (a 3s cycle that is
+// moving for about half of it), since whatever shows it takes it away when it
+// is no longer relevant.
 .primer-spec-sparkle-persistent {
   .primer-spec-sparkle-main {
-    animation: primer-spec-sparkle-turn-persistent 8s ease-in-out infinite;
+    animation: primer-spec-sparkle-turn-persistent 3s ease-in-out infinite;
   }
 
   .primer-spec-sparkle-a {
-    animation: primer-spec-sparkle-twinkle 8s ease-in-out infinite both;
+    animation: primer-spec-sparkle-twinkle-persistent 3s ease-in-out infinite
+      both;
   }
 }
 
@@ -1043,12 +1045,29 @@ $color-mode-opposites: (
   0% {
     transform: scale(1) rotate(0deg);
   }
-  6% {
-    transform: scale(1.15) rotate(90deg);
+  25% {
+    transform: scale(1.2) rotate(90deg);
   }
-  12%,
+  50%,
   100% {
     transform: scale(1) rotate(180deg);
+  }
+}
+
+@keyframes primer-spec-sparkle-twinkle-persistent {
+  0%,
+  10% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1) rotate(60deg);
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(120deg);
   }
 }
 
