@@ -14,7 +14,7 @@ const EMBER_HEADING_COLOR = '#762c00'; // orange-7
 const EMBER_LINK_COLOR = '#9e2f1c'; // coral-6
 // Code surfaces are white "cards" on the paper: the GitHub light Rouge palette
 // (comments especially) only clears 4.5:1 on a near-white background.
-const EMBER_CODE_BG_COLOR = 'white';
+const EMBER_CODE_BG_COLOR = '#fbf8f3'; // barely tinted; keeps code comments above 4.5:1
 
 const EMBER_DARK_BG_COLOR = '#1c1814';
 const EMBER_DARK_SURFACE_COLOR = '#25201b';
