@@ -1047,7 +1047,9 @@ $color-mode-opposites: (
 
   > .primer-spec-sparkle {
     position: absolute;
-    top: -0.25em;
+    // The settings button is at the very top of the page; keep the small
+    // twinkling star from being clipped by the viewport's edge.
+    top: 0.2em;
     right: -0.6em;
     font-size: 0.55em;
   }
