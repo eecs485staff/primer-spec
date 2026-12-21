@@ -415,7 +415,9 @@ div[class^='primer-spec-toc-'],
     &-container {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-around;
+      // Not `space-around`: it spreads a partially-filled last row (for
+      // instance, when there are five themes) into widely-spaced items.
+      justify-content: center;
     }
 
     &-box {
