@@ -108,15 +108,15 @@ For instance, I created two different versions of the Primer Spec logo:
 <table>
 <tr><th>Light mode</th><th>Dark mode</th></tr>
 <tr>
-  <td><img src="./logo-light.svg" alt="Light mode version of Primer Spec logo" width="250em" class="no-border" /></td>
-  <td><img src="./logo-dark.svg" alt="Dark mode version of Primer Spec logo" width="250em" class="no-border" /></td>
+  <td><img src="./logo-light.svg" alt="Light mode version of Primer Spec logo" width="250" class="no-border" /></td>
+  <td><img src="./logo-dark.svg" alt="Dark mode version of Primer Spec logo" width="250" class="no-border" /></td>
 </tr>
 </table>
 
 However, I only want to show the correct version of the image depending on the theme mode. The following image dynamically displays the correct version of the logo when you change the theme between light and dark modes!
 
-<img src="./logo-light.svg#gh-light-mode-only" alt="Light mode version of Primer Spec logo" width="250em" class="no-border" />
-<img src="./logo-dark.svg#gh-dark-mode-only" alt="Dark mode version of Primer Spec logo" width="250em" class="no-border" />
+<img src="./logo-light.svg#gh-light-mode-only" alt="Light mode version of Primer Spec logo" width="250" class="no-border" />
+<img src="./logo-dark.svg#gh-dark-mode-only" alt="Dark mode version of Primer Spec logo" width="250" class="no-border" />
 
 <details mardown="1">
 <summary>Source code for auto-switching logo</summary>

@@ -10,7 +10,7 @@ npm run typecheck
 npm run test:js
 npm run build:js
 bundle exec jekyll build
-bundle exec script/validate-html
+script/validate-html
 
 # NOTE: The following will be removed after the master branch is removed.
 # On the master branch, check the HTML

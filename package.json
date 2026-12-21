@@ -50,6 +50,7 @@
     "eslint-plugin-prettier": "^5.5.6",
     "execa": "^10.2.1",
     "fs-extra": "^11.4.0",
+    "html-validate": "^11.30.0",
     "jest": "^30.5.1",
     "jest-environment-jsdom": "^30.5.1",
     "listr": "^0.14.2",

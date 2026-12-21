@@ -28,7 +28,6 @@ Gem::Specification.new do |s|
   s.add_runtime_dependency 'logger', '!= 1.6.0'
   s.add_development_dependency 'html-proofer', '~> 3.0'
   s.add_development_dependency 'rubocop', '~> 0.50'
-  s.add_development_dependency 'w3c_validators'
 
   s.required_ruby_version = '> 2.4'
 end
