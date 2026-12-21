@@ -946,32 +946,99 @@ $color-mode-opposites: (
   }
 }
 
-// A small, temporary "new" marker (see components/common/Sparkle.tsx). It
-// twinkles a few times and then rests, so it never keeps moving.
+// A small, temporary "new" marker (see components/common/Sparkle.tsx): a main
+// star that spins and shimmers, plus two smaller stars that twinkle in and out.
+// It animates for a few seconds and then rests, so it never keeps moving.
 .primer-spec-sparkle {
   display: inline-block;
-  color: #bf8700; // Primer "attention" gold; decorative only
-  font-size: 0.75em;
-  line-height: 1;
+  position: relative;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+  color: #e3a008; // Decorative gold.
   pointer-events: none;
-  animation: primer-spec-sparkle-twinkle 2.4s ease-in-out 3;
+}
+
+.primer-spec-sparkle-star {
+  position: absolute;
+  fill: currentColor;
+  overflow: visible;
+  transform-origin: 50% 50%;
+}
+
+.primer-spec-sparkle-main {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  animation:
+    primer-spec-sparkle-spin 1.8s ease-in-out 4,
+    primer-spec-sparkle-shimmer 1.8s ease-in-out 4;
+}
+
+.primer-spec-sparkle-a {
+  top: -40%;
+  right: -45%;
+  width: 55%;
+  height: 55%;
+  animation: primer-spec-sparkle-twinkle 1.8s ease-in-out 0.35s 4 both;
+}
+
+.primer-spec-sparkle-b {
+  bottom: -40%;
+  left: -35%;
+  width: 40%;
+  height: 40%;
+  animation: primer-spec-sparkle-twinkle 1.8s ease-in-out 1s 4 both;
+}
+
+// The main star turns a half-turn (a four-point star looks the same after
+// 180 degrees) while pulsing, then comes to rest at its normal size.
+@keyframes primer-spec-sparkle-spin {
+  0% {
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.25) rotate(90deg);
+  }
+  100% {
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+@keyframes primer-spec-sparkle-shimmer {
+  0%,
+  100% {
+    filter: brightness(1) drop-shadow(0 0 0 rgba(255, 196, 0, 0));
+  }
+  50% {
+    filter: brightness(1.3) drop-shadow(0 0 3px rgba(255, 196, 0, 0.9));
+  }
 }
 
 @keyframes primer-spec-sparkle-twinkle {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
   }
   50% {
-    opacity: 0.4;
-    transform: scale(0.7) rotate(20deg);
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(180deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .primer-spec-sparkle {
+  .primer-spec-sparkle-star {
     animation: none;
+  }
+  // Without the animation, the extra stars would just sit there.
+  .primer-spec-sparkle-a,
+  .primer-spec-sparkle-b {
+    display: none;
   }
 }
 
@@ -980,8 +1047,9 @@ $color-mode-opposites: (
 
   > .primer-spec-sparkle {
     position: absolute;
-    top: -0.2em;
-    right: -0.45em;
+    top: -0.25em;
+    right: -0.6em;
+    font-size: 0.55em;
   }
 }
 
