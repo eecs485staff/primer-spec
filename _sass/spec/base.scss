@@ -415,7 +415,9 @@ div[class^='primer-spec-toc-'],
     &-container {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-around;
+      // Not `space-around`: it spreads a partially-filled last row (for
+      // instance, when there are five themes) into widely-spaced items.
+      justify-content: center;
     }
 
     &-box {
@@ -503,6 +505,12 @@ h6 {
     float: right;
     margin-right: 0.5em;
   }
+}
+
+// Themes with a dark sidebar can give the sidebar's icons their own color,
+// since --main-link-color is also used on the (possibly light) main page.
+.primer-spec-sidebar .primer-spec-hoverable {
+  color: var(--sidebar-icon-color, var(--main-link-color)) !important;
 }
 
 // Add fancy background colors for the entire page.
