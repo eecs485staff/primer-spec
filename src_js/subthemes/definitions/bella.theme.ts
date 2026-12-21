@@ -2,10 +2,10 @@ import { SubthemeDefinitionType } from '../Subtheme';
 import common_dark_theme_colors from './common_dark_theme_colors';
 
 const BELLA_PRIMARY_TEXT_COLOR = 'rgb(69, 98, 115)';
-const BELLA_MAIN_LINK_COLOR = 'rgb(219, 71, 93)';
+const BELLA_MAIN_LINK_COLOR = 'rgb(203, 49, 73)'; // 4.77:1 on the sidebar bg
 
 const BELLA_DARK_PRIMARY_COLOR = 'rgb(67, 116, 121)';
-const BELLA_DARK_PRIMARY_HEADING_COLOR = '#61a1a8'; // lighten($BELLA_DARK_PRIMARY_COLOR, 15%)
+const BELLA_DARK_PRIMARY_HEADING_COLOR = '#78b6bd'; // 4.99:1 on the dark sidebar bg
 const BELLA_DARK_MAIN_LINK_COLOR = 'rgb(218, 128, 131)';
 const BELLA_DARK_SIDEBAR_HEADING_COLOR = 'white';
 
@@ -25,7 +25,7 @@ const bella_theme_vars: SubthemeDefinitionType = {
     '--sidebar-active-toc-h2-section-link-color': 'white',
     '--sidebar-toc-section-link-color': 'rgb(58, 58, 58)',
 
-    '--sidebar-resize-handle': '#ccc',
+    '--sidebar-resize-handle': '#949494',
 
     '--main-heading-text-color': BELLA_PRIMARY_TEXT_COLOR,
     '--main-heading-link-color': BELLA_MAIN_LINK_COLOR,
@@ -53,7 +53,7 @@ const bella_theme_vars: SubthemeDefinitionType = {
     '--sidebar-toc-section-link-color': BELLA_DARK_SIDEBAR_HEADING_COLOR,
     '--sidebar-tt-active-text-color': BELLA_DARK_SIDEBAR_HEADING_COLOR,
 
-    '--sidebar-resize-handle': '#555',
+    '--sidebar-resize-handle': '#7a7a7a',
 
     '--main-heading-text-color': BELLA_DARK_PRIMARY_HEADING_COLOR,
     '--main-heading-link-color': BELLA_DARK_MAIN_LINK_COLOR,
