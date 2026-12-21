@@ -118,7 +118,7 @@ Primer spec allows website visitors to change the appearance of the website by s
 To create a new subtheme:
 
 - Create the file `src_js/subthemes/definitions/<name>.theme.ts`. Take inspiration from the structure of other subthemes in that directory.
-- Import and add your subtheme to the default export of [`src_js/subthemes/index.ts`](https://github.com/eecs485staff/primer-spec/blob/b93df3bf257082983c00d09e246b8046463de1a7/src_js/subthemes/index.ts). Follow the structure of other imports in the module.
+- Import and register your subtheme in [`src_js/subthemes/RegisteredSubthemes.ts`](https://github.com/eecs485staff/primer-spec/blob/develop/src_js/subthemes/RegisteredSubthemes.ts). Follow the structure of the other imports and entries in the module.
 - Ensure that your changes work well on mobile! Use browser developer tools to verify this before creating a Pull Request on GitHub.
 
 _Pro tip: Upload screenshots of the new subtheme to make it easier to review your Pull Request._
