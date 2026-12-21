@@ -17,18 +17,16 @@ function Star(props: { class: string }): h.JSX.Element {
 }
 
 /**
- * A small, decorative cluster of sparkles used to mark something as new. The
- * main star spins and shimmers, and two smaller ones twinkle in and out; after
- * a few cycles only the main star remains, at rest. All of the animation is
- * disabled for users who prefer reduced motion. Provide an accessible
- * description separately.
+ * A small, decorative pair of sparkles used to mark something as new. Every few
+ * seconds the main star gives one quick turn while a smaller star twinkles in
+ * and out, then both rest. The animation is disabled for users who prefer
+ * reduced motion. Provide an accessible description separately.
  */
 export default function Sparkle(): h.JSX.Element {
   return (
     <span class="primer-spec-sparkle" aria-hidden="true">
       <Star class="primer-spec-sparkle-main" />
       <Star class="primer-spec-sparkle-a" />
-      <Star class="primer-spec-sparkle-b" />
     </span>
   );
 }
