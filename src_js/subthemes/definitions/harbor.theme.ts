@@ -3,8 +3,9 @@ import common_dark_theme_colors from './common_dark_theme_colors';
 
 // Harbor: a navy sidebar with a maize active item, on a plain white page.
 // All values are Primer color primitives.
-const HARBOR_NAVY_COLOR = '#051d4d'; // dark blue-9 (dark enough that the
-// sidebar's icon buttons, which use --main-link-color, reach 3:1 on it)
+const HARBOR_NAVY_COLOR = '#051d4d'; // dark blue-9
+const HARBOR_SIDEBAR_ICON_COLOR = '#a5d6ff'; // blue-1 (light enough to stand
+// out on the navy sidebar; --main-link-color is too dark there)
 const HARBOR_MAIZE_COLOR = '#fae17d'; // yellow-1
 const HARBOR_TEXT_COLOR = '#1f2328'; // Primer fg.default
 const HARBOR_HEADING_COLOR = '#0a3069'; // blue-8
@@ -40,6 +41,7 @@ const harbor_theme_vars: SubthemeDefinitionType = {
     '--sidebar-tt-active-text-color': HARBOR_NAVY_COLOR,
 
     '--sidebar-resize-handle': HARBOR_SIDEBAR_RULE_COLOR,
+    '--sidebar-icon-color': HARBOR_SIDEBAR_ICON_COLOR,
 
     '--main-heading-text-color': HARBOR_HEADING_COLOR,
     '--main-heading-link-color': HARBOR_LINK_COLOR,
@@ -79,6 +81,7 @@ const harbor_theme_vars: SubthemeDefinitionType = {
     '--sidebar-tt-active-text-color': HARBOR_DARK_NAVY_COLOR,
 
     '--sidebar-resize-handle': HARBOR_DARK_SIDEBAR_RULE_COLOR,
+    '--sidebar-icon-color': HARBOR_SIDEBAR_ICON_COLOR,
 
     '--main-heading-text-color': HARBOR_DARK_HEADING_COLOR,
     '--main-heading-link-color': HARBOR_DARK_LINK_COLOR,
