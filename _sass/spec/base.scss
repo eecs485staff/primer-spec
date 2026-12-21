@@ -507,6 +507,12 @@ h6 {
   }
 }
 
+// Themes with a dark sidebar can give the sidebar's icons their own color,
+// since --main-link-color is also used on the (possibly light) main page.
+.primer-spec-sidebar .primer-spec-hoverable {
+  color: var(--sidebar-icon-color, var(--main-link-color)) !important;
+}
+
 // Add fancy background colors for the entire page.
 body,
 .markdown-body,

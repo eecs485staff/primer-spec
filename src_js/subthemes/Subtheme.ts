@@ -27,6 +27,7 @@ export const SUBTHEME_VARS = [
   '--sidebar-tt-active-border-radius',
 
   '--sidebar-resize-handle',
+  '--sidebar-icon-color',
 
   '--main-heading-text-color',
   '--main-heading-link-color',
