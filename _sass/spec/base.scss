@@ -513,6 +513,13 @@ h6 {
   color: var(--sidebar-icon-color, var(--main-link-color)) !important;
 }
 
+// Opening the settings pane hides the (usually long) main content, which can
+// remove the page's scrollbar and widen the viewport. Reserve the scrollbar's
+// space so the fixed topbar buttons don't shift sideways when that happens.
+html {
+  scrollbar-gutter: stable;
+}
+
 // Add fancy background colors for the entire page.
 body,
 .markdown-body,
