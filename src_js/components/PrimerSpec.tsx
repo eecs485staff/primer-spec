@@ -35,7 +35,9 @@ export default function PrimerSpec(props: PropsType): h.JSX.Element {
   const [active_section_offset_y, setActiveSectionOffsetY] = useState(
     Config.DEFAULT_ACTIVE_SECTION_OFFSET_Y,
   );
-  const [subtheme_name, setSubthemeName] = useState(Config.INIT_SUBTHEME_NAME);
+  // Resolve retired subtheme names (aliases) so the picker shows the theme
+  // that is actually applied.
+  const [subtheme_name, setSubthemeName] = useState(getStoredSubthemeName);
   const [subtheme_mode, setSubthemeMode] = useState(Config.INIT_SUBTHEME_MODE);
   const [sitemap_enabled, setSitemapEnabled] = useState(
     Config.INIT_SITEMAP_ENABLED,
