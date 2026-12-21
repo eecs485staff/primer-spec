@@ -155,4 +155,36 @@ describe('Storage', () => {
       });
     });
   });
+
+  describe('when localStorage is unavailable', () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let FallbackStorage: any;
+
+    beforeAll(async () => {
+      // Storage availability is checked when the module is first loaded, so
+      // load a fresh copy of the module while localStorage throws.
+      await jest.isolateModulesAsync(async () => {
+        const spy = jest
+          .spyOn(Object.getPrototypeOf(window.localStorage), 'setItem')
+          .mockImplementation(() => {
+            throw new DOMException('Access denied', 'SecurityError');
+          });
+        FallbackStorage = (await import('../Storage')).default;
+        spy.mockRestore();
+      });
+    });
+
+    test('values are kept in memory', () => {
+      expect(FallbackStorage.get(STORAGE_KEY)).toBeNull();
+      FallbackStorage.set(STORAGE_KEY, STORAGE_VALUE);
+      expect(FallbackStorage.get(STORAGE_KEY)).toBe(STORAGE_VALUE);
+      // ... and not written to localStorage.
+      expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
+    });
+
+    test('page-specific accessors work too', () => {
+      FallbackStorage.setForPage(STORAGE_KEY, STORAGE_VALUE);
+      expect(FallbackStorage.getForPage(STORAGE_KEY)).toBe(STORAGE_VALUE);
+    });
+  });
 });
