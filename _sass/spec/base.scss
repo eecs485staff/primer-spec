@@ -938,3 +938,58 @@ $color-mode-opposites: (
     }
   }
 }
+
+// A small, temporary "new" marker (see components/common/Sparkle.tsx). It
+// twinkles a few times and then rests, so it never keeps moving.
+.primer-spec-sparkle {
+  display: inline-block;
+  color: #bf8700; // Primer "attention" gold; decorative only
+  font-size: 0.75em;
+  line-height: 1;
+  pointer-events: none;
+  animation: primer-spec-sparkle-twinkle 2.4s ease-in-out 3;
+}
+
+@keyframes primer-spec-sparkle-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.7) rotate(20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primer-spec-sparkle {
+    animation: none;
+  }
+}
+
+.primer-spec-has-sparkle {
+  position: relative;
+
+  > .primer-spec-sparkle {
+    position: absolute;
+    top: -0.2em;
+    right: -0.45em;
+  }
+}
+
+.primer-spec-new-badge {
+  margin-left: 0.35em;
+}
+
+.primer-spec-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

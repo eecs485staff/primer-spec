@@ -1,4 +1,6 @@
 import { h } from 'preact';
+import { clsx } from 'clsx';
+import Sparkle from './Sparkle';
 import IconType from './IconType';
 import { Hoverable } from './Hoverable';
 import { openExternalLink } from './openExternalLink';
@@ -6,6 +8,8 @@ import { openExternalLink } from './openExternalLink';
 export type InlineButtonPropsType = {
   icon: IconType;
   floatRight?: boolean;
+  /** Draw attention to the button with a small, temporary sparkle. */
+  sparkle?: boolean;
   onClick?: () => void;
   ariaLabel?: string;
 };
@@ -16,7 +20,9 @@ export default function InlineButton(
   return (
     <Hoverable floatRight={props.floatRight}>
       <button
-        class="btn-link primer-spec-hoverable no-print"
+        class={clsx('btn-link primer-spec-hoverable no-print', {
+          'primer-spec-has-sparkle': props.sparkle,
+        })}
         onClick={
           props.onClick
             ? (event) => {
@@ -28,6 +34,7 @@ export default function InlineButton(
         aria-label={props.ariaLabel}
       >
         <i class={props.icon} />
+        {props.sparkle ? <Sparkle /> : null}
       </button>
     </Hoverable>
   );
