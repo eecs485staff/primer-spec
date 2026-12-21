@@ -973,7 +973,7 @@ $color-mode-opposites: (
   left: 0;
   width: 75%;
   height: 75%;
-  animation: primer-spec-sparkle-turn 5s ease-in-out infinite;
+  animation: primer-spec-sparkle-turn 5s ease-in-out 12;
 }
 
 .primer-spec-sparkle-a {
@@ -981,10 +981,11 @@ $color-mode-opposites: (
   right: 0;
   width: 40%;
   height: 40%;
-  animation: primer-spec-sparkle-twinkle 5s ease-in-out infinite;
+  animation: primer-spec-sparkle-twinkle 5s ease-in-out 12;
 }
 
-// A quick, clear turn (about 1s), then rest for the remaining ~4s.
+// A quick, clear turn (about 1s), then rest for the remaining ~4s. Twelve
+// 5s cycles is one minute, after which all motion stops and the star rests.
 @keyframes primer-spec-sparkle-turn {
   0% {
     transform: scale(1) rotate(0deg);
