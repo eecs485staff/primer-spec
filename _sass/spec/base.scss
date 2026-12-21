@@ -1027,47 +1027,43 @@ $color-mode-opposites: (
   }
 }
 
-// A persistent sparkle never stops: it loops continuously (a 3s cycle that is
-// moving for about half of it), since whatever shows it takes it away when it
-// is no longer relevant.
+// A persistent sparkle never rests: the main star spins steadily while
+// pulsing, and the small star twinkles back and forth, with no pause between
+// cycles. That's fine here because whatever shows it takes it away when it is no
+// longer relevant. (A four-point star looks the same every 90 degrees, so each
+// 2s cycle turns a quarter-turn and the loop is seamless.)
 .primer-spec-sparkle-persistent {
   .primer-spec-sparkle-main {
-    animation: primer-spec-sparkle-turn-persistent 3s ease-in-out infinite;
+    animation: primer-spec-sparkle-spin-persistent 2s linear infinite;
   }
 
   .primer-spec-sparkle-a {
-    animation: primer-spec-sparkle-twinkle-persistent 3s ease-in-out infinite
+    animation: primer-spec-sparkle-twinkle-persistent 2s ease-in-out infinite
       both;
   }
 }
 
-@keyframes primer-spec-sparkle-turn-persistent {
+@keyframes primer-spec-sparkle-spin-persistent {
   0% {
     transform: scale(1) rotate(0deg);
   }
-  25% {
-    transform: scale(1.2) rotate(90deg);
+  50% {
+    transform: scale(1.2) rotate(45deg);
   }
-  50%,
   100% {
-    transform: scale(1) rotate(180deg);
+    transform: scale(1) rotate(90deg);
   }
 }
 
 @keyframes primer-spec-sparkle-twinkle-persistent {
   0%,
-  10% {
+  100% {
     opacity: 0;
     transform: scale(0) rotate(0deg);
   }
-  30% {
+  50% {
     opacity: 1;
-    transform: scale(1) rotate(60deg);
-  }
-  50%,
-  100% {
-    opacity: 0;
-    transform: scale(0) rotate(120deg);
+    transform: scale(1) rotate(90deg);
   }
 }
 
