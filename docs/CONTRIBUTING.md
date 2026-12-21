@@ -78,7 +78,7 @@ Read the [Dev Onboarding](DEV_README.md) doc to familiarize yourself with the or
 
 ### Bootstrap your local environment
 
-1. Ensure that you have a version of Ruby later than 2.4.0. If you're on a Mac, you may need to run `brew install ruby` first.
+1. Install Ruby 4.0 (see `.ruby-version`; CI uses the same file). If you use a version manager such as chruby, rbenv or mise, it will pick the version up automatically. On a Mac with Homebrew, `brew install ruby` provides a recent Ruby.
 
 2. Install [Node.js](https://nodejs.org/en/download/package-manager/) 24 LTS (see `.nvmrc`). If you use nvm, run `nvm install` and `nvm use` in the repository. Node.js 22.14 or newer is required.
 
@@ -86,7 +86,7 @@ Read the [Dev Onboarding](DEV_README.md) doc to familiarize yourself with the or
 
    ```console
    $ ruby --version
-   ruby 2.6.1p33 (2019-01-30 revision 66950) [x86_64-darwin18]
+   ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin24]
    $ pwd
    /seshrs/primer-spec
    $ ./script/bootstrap
