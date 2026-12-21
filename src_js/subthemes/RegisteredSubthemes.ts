@@ -5,6 +5,7 @@ import default_theme from './definitions/default.theme';
 import bella_theme from './definitions/bella.theme';
 import modern_theme from './definitions/modern.theme';
 import slate_theme from './definitions/slate.theme';
+import harbor_theme from './definitions/harbor.theme';
 import xcode_civic_theme from './definitions/xcode_civic.theme';
 
 export interface RegisteredSubthemes {
@@ -15,6 +16,7 @@ export const REGISTERED_SUBTHEMES = {
   default: createSubtheme('default', 'Primer', default_theme),
   bella: createSubtheme('bella', 'Bella', bella_theme),
   slate: createSubtheme('slate', 'Slate', slate_theme),
+  harbor: createSubtheme('harbor', 'Harbor', harbor_theme),
   modern: createSubtheme('modern', 'Modern', modern_theme),
   'xcode-civic': createSubtheme(
     'xcode-civic',
