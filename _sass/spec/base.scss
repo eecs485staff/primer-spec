@@ -1042,11 +1042,11 @@ $color-mode-opposites: (
   position: relative;
 
   > .primer-spec-sparkle {
-    // Sit just above and to the right of the icon, not on top of it, and clear
+    // Overlap the icon's upper-right corner without covering it, and stay clear
     // of the page's top and right edges.
     position: absolute;
-    top: -0.6em;
-    right: -0.75em;
+    top: -0.3em;
+    right: -0.5em;
     font-size: 0.6em;
   }
 }
