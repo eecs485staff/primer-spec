@@ -16,7 +16,7 @@ import Settings from './settings';
 import Sidebar from './sidebar';
 import Topbar from './Topbar';
 import Storage from '../utils/Storage';
-import { sendTelemetryEvent } from '../utils/Telemetry';
+import { recordTelemetryEvent } from '../utils/telemetrySession';
 import {
   NEW_SUBTHEME_NAMES,
   dismissNewThemesBadge,
@@ -66,6 +66,7 @@ export default function PrimerSpec(props: PropsType): h.JSX.Element {
 
   // Define derived methods to manipulate state
   const toggleSidebarShown = () => {
+    recordTelemetryEvent(sidebar_shown ? 'sidebar:hide' : 'sidebar:show');
     Storage.setForPage('sidebar_hidden', sidebar_shown.toString());
     setSidebarShown(!sidebar_shown);
   };
@@ -91,12 +92,13 @@ export default function PrimerSpec(props: PropsType): h.JSX.Element {
     setSubthemeName(getStoredSubthemeName());
     setSubthemeMode(getStoredSubthemeMode());
     // Anonymous usage counts, only if this site has opted in. These are only
-    // sent for choices the reader makes, never for the theme the page loads with.
+    // recorded for choices the reader makes, never for the theme the page loads
+    // with.
     if (themeDelta.name) {
-      sendTelemetryEvent(Config.TELEMETRY_URL, `subtheme:${themeDelta.name}`);
+      recordTelemetryEvent(`subtheme:${themeDelta.name}`);
     }
     if (themeDelta.mode) {
-      sendTelemetryEvent(Config.TELEMETRY_URL, `mode:${themeDelta.mode}`);
+      recordTelemetryEvent(`mode:${themeDelta.mode}`);
     }
   };
 

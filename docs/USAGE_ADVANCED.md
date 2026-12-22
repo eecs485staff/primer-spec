@@ -438,14 +438,22 @@ We hope you'll keep the jokes enabled as a fun way to engage students around the
 
 #### `telemetryUrl`: String
 
-**Off by default.** If you set this, Primer Spec sends anonymous, aggregate usage counts (which color theme and color mode readers choose) to the service at this address, to help the Primer Spec maintainers decide what to improve. Nothing is sent unless you set it.
+**Off by default.** If you set this, Primer Spec sends anonymous, aggregate usage counts to the service at this address, to help the Primer Spec maintainers decide what to improve. Nothing is sent unless you set it.
 
 ```yml
 primerSpec:
   telemetryUrl: https://<address of the primer-spec-telemetry service>
 ```
 
-What is sent is a single event name such as `subtheme:slate`, with no cookies, identifiers, page address or other data. The [service](https://github.com/seshrs/primer-spec-telemetry) stores only a count per day per event, never IP addresses, and publishes the totals publicly. Nothing is sent if the reader's browser signals Do Not Track or Global Privacy Control.
+What is counted (each as an anonymous daily total, never per person):
+
+- page views, and a rough screen class: viewport width (`narrow` under 768px, `medium`, `wide`, `xwide` at 1920px and up) and whether the primary input is a touchscreen
+- the color theme and color mode readers choose in Settings
+- how far down the page readers scroll (to the nearest quarter) and how fast (slow, medium or fast)
+- sidebar use: opening, collapsing and resizing it, and clicks on section links, sitemap pages and external links (the kind of link only, never where it goes)
+- clicks on the "Download PDF" button, and printing the page
+
+There are no cookies or identifiers, and the service never stores IP addresses, browser details or page addresses. Nothing is sent if the reader's browser signals Do Not Track or Global Privacy Control, or when the page is viewed in CI, a PR preview, PDF generation, an automated browser or a local development server. The [service](https://github.com/seshrs/primer-spec-telemetry#what-is-collected) documents every event exactly and publishes the totals publicly.
 
 When this option is set, the Settings pane tells readers about the counts and links to [what is collected](https://github.com/seshrs/primer-spec-telemetry#what-is-collected). That notice is the disclosure Primer Spec provides; whether your course or institution needs anything more is for you (and your institution's privacy office) to decide.
 

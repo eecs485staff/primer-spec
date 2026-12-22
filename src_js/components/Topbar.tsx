@@ -4,6 +4,7 @@ import { clsx } from 'clsx';
 import IconType from './common/IconType';
 import InlineButton, { InlineLinkButton } from './common/InlineButton';
 import Config from '../Config';
+import { recordTelemetryEvent } from '../utils/telemetrySession';
 
 // NOTE: If you change the class names or IDs in this file, don't forget to
 // also fix the Conditional Plugin jokes like Halloween and April Fools!
@@ -65,6 +66,7 @@ export default function Topbar(props: PropsType): h.JSX.Element {
           icon={IconType.DOWNLOAD}
           href={href}
           download
+          onActivate={() => recordTelemetryEvent('pdf:click')}
           ariaLabel="Download this page as a PDF file"
         />
       </div>

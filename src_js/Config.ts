@@ -1,5 +1,5 @@
 import Storage from './utils/Storage';
-import { parseTelemetryUrl } from './utils/Telemetry';
+import { isTelemetryEnvironment, parseTelemetryUrl } from './utils/Telemetry';
 import { CodeblockVariant } from './components/main_content/enhanced_code_blocks/codeblockConsts';
 
 const SUBTHEME_NAME_STORAGE_KEY = 'spec_subtheme_name';
@@ -37,8 +37,13 @@ export default {
   SITEMAP_LABEL: getSitemapLabel(),
   SITEMAP_SITE_TITLE: window.PrimerSpecConfig.sitemapSiteTitle || '',
   DEFAULT_CODEBLOCK_VARIANT: getDefaultCodeblockVariant(),
-  // Anonymous usage counts are off unless the site owner opts in.
+  // Anonymous usage counts are off unless the site owner opts in...
   TELEMETRY_URL: parseTelemetryUrl(window.PrimerSpecConfig.telemetryUrl),
+  // ...and are never collected by CI, previews, PDF generation, automated
+  // browsers or local development servers.
+  TELEMETRY_ACTIVE:
+    parseTelemetryUrl(window.PrimerSpecConfig.telemetryUrl) !== null &&
+    isTelemetryEnvironment(),
 
   // DEPRECATED in v1.7.0. Use `DEFAULT_CODEBLOCK_VARIANT` instead.
   USE_LEGACY_CODE_BLOCKS_DEPRECATED_DO_NOT_USE:

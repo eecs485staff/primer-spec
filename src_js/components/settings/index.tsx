@@ -140,11 +140,11 @@ export default function Settings(props: PropsType): h.JSX.Element | null {
           ))}
         </form>
         <hr />
-        {Config.TELEMETRY_URL ? (
+        {Config.TELEMETRY_ACTIVE ? (
           <p class="primer-spec-settings-telemetry-notice">
             <small>
               {
-                'This site counts which color themes and modes readers choose, to help improve Primer Spec. Each choice adds to an anonymous daily total: no cookies or identifiers are used, and no IP address, browser details or page address is stored. '
+                'This site counts how readers use the page, to help improve Primer Spec: page views, the color theme and mode chosen, how far and how fast the page is scrolled, how the sidebar, PDF download and printing are used, and a rough screen size and input type. Each count is an anonymous daily total: no cookies or identifiers are used, and no IP address, browser details or page address is stored. '
               }
               {isTelemetryOptedOutByBrowser()
                 ? 'Your browser asks not to be tracked, so nothing is sent from your browser. '
