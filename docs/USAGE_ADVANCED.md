@@ -436,6 +436,19 @@ If you'd prefer for Primer Spec to not render jokes on your website, add the con
 
 We hope you'll keep the jokes enabled as a fun way to engage students around these holidays! If you _do_ end up disabling these jokes, we'd appreciate your feedback on why you chose to do so. Please feel free to open an [issue](https://github.com/eecs485staff/primer-spec/issues/new/) or [discussion](https://github.com/eecs485staff/primer-spec/discussions/new) on the Primer Spec repo, and we can follow up there :)
 
+#### `telemetryUrl`: String
+
+**Off by default.** If you set this, Primer Spec sends anonymous, aggregate usage counts (which color theme and color mode readers choose) to the service at this address, to help the Primer Spec maintainers decide what to improve. Nothing is sent unless you set it.
+
+```yml
+primerSpec:
+  telemetryUrl: https://<address of the primer-spec-telemetry service>
+```
+
+What is sent is a single event name such as `subtheme:slate`, with no cookies, identifiers, page address or other data. The [service](https://github.com/seshrs/primer-spec-telemetry) stores only a count per day per event, never IP addresses, and publishes the totals publicly. Nothing is sent if the reader's browser signals Do Not Track or Global Privacy Control.
+
+When this option is set, the Settings pane tells readers about the counts and links to [what is collected](https://github.com/seshrs/primer-spec-telemetry#what-is-collected). That notice is the disclosure Primer Spec provides; whether your course or institution needs anything more is for you (and your institution's privacy office) to decide.
+
 ## Pinning to a specific version
 
 We take care to release new versions of Primer Spec on the `main` branch only between semesters at the University of Michigan. However, if your site needs an even stronger guarantee of stability, you can pin your site to a specific _minor_ version of Primer Spec.

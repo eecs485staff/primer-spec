@@ -10,6 +10,10 @@ import {
 import usePrefersDarkMode from '../../utils/hooks/usePrefersDarkMode';
 import ThemePreview from './ThemePreview';
 import Sparkle from '../common/Sparkle';
+import {
+  TELEMETRY_INFO_URL,
+  isTelemetryOptedOutByBrowser,
+} from '../../utils/Telemetry';
 
 type PropsType = {
   isSmallScreen: boolean;
@@ -136,6 +140,21 @@ export default function Settings(props: PropsType): h.JSX.Element | null {
           ))}
         </form>
         <hr />
+        {Config.TELEMETRY_URL ? (
+          <p class="primer-spec-settings-telemetry-notice">
+            <small>
+              {
+                'This site counts which color themes and modes readers choose, to help improve Primer Spec. Each choice adds to an anonymous daily total: no cookies or identifiers are used, and no IP address, browser details or page address is stored. '
+              }
+              {isTelemetryOptedOutByBrowser()
+                ? 'Your browser asks not to be tracked, so nothing is sent from your browser. '
+                : null}
+              <a href={TELEMETRY_INFO_URL} target="_blank" rel="noreferrer">
+                {'See exactly what is collected.'}
+              </a>
+            </small>
+          </p>
+        ) : null}
         <p>
           <small>
             {'Does the spec display incorrectly? '}
