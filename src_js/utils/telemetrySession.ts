@@ -77,7 +77,8 @@ export function startTelemetrySession(): void {
       );
     }
   };
-  updateDepth();
+  // (Depth is deliberately not measured now: the page's content isn't rendered
+  // yet, so it would look like the whole page is already in view.)
   window.addEventListener(
     'scroll',
     () => {
