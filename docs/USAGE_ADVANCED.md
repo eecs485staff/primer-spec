@@ -323,7 +323,7 @@ Check out the [demo](https://eecs485staff.github.io/primer-spec/demo/diagrams.ht
 
 Primer Spec uses Mermaid 13. A few things to know:
 
-- To change how one diagram looks, set a [theme](https://mermaid.js.org/config/theming.html) in the diagram's frontmatter, or use `classDef` and `style`.
+- To change how one diagram looks, use `classDef` and `style`. You can also set a [theme](https://mermaid.js.org/config/theming.html) in the diagram's frontmatter, but it then applies in both light and dark mode, and light themes are hard to read in dark mode.
 - Icons (such as `fa:fa-car`) and HTML tags like `<code>` or `<table>` in labels aren't supported. `<br>`, `<b>` and `<i>` work.
 - Side-by-side subgraphs that aren't connected are placed in the order you write them.
 - If a diagram has a syntax error, readers see its source instead.

@@ -80,7 +80,7 @@ graph TD;
   C-->D;
 ```
 {:
-  data-title="Basic example of a flowcchart"
+  data-title="Basic example of a flowchart"
   data-description="A links to B and C. B and C link to D."
 }
 
@@ -96,7 +96,7 @@ graph TD;
   C-->D;
 ```
 {:
-  data-title="Basic example of a flowcchart"
+  data-title="Basic example of a flowchart"
   data-description="A links to B and C. B links to D. C links to D."
 }
 ````
@@ -105,13 +105,9 @@ graph TD;
 
 ### Themes and styles
 
-By default, diagrams follow the reader's light or dark mode. You can pick one of [Mermaid's themes](https://mermaid.js.org/config/theming.html) for a single diagram (it then applies in both light and dark mode), and style individual nodes with `classDef`:
+Diagrams follow the reader's light or dark mode. To highlight individual nodes, use `classDef` (set the text color too, so that it's readable in both modes):
 
 ```mermaid
----
-config:
-  theme: forest
----
 flowchart LR
   Design --> Build --> Test
   Test -->|bug found| Build
@@ -119,7 +115,7 @@ flowchart LR
   class Test highlight
 ```
 {:
-  data-title="A styled flowchart"
+  data-title="A flowchart with a highlighted step"
   data-description="Design links to Build, which links to Test. Test links back to Build when a bug is found. Test is highlighted."
 }
 
@@ -128,10 +124,6 @@ flowchart LR
 
 ````markdown
 ```mermaid
----
-config:
-  theme: forest
----
 flowchart LR
   Design --> Build --> Test
   Test -->|bug found| Build
@@ -139,12 +131,14 @@ flowchart LR
   class Test highlight
 ```
 {:
-  data-title="A styled flowchart"
+  data-title="A flowchart with a highlighted step"
   data-description="Design links to Build, which links to Test. Test links back to Build when a bug is found. Test is highlighted."
 }
 ````
 
 </details>
+
+You can also pick one of [Mermaid's themes](https://mermaid.js.org/config/theming.html) for a single diagram. It then applies in both light and dark mode, and light themes such as `forest` or `neutral` are hard to read in dark mode.
 
 <div class="primer-spec-callout info" markdown="1">
 Icons (such as `fa:fa-car`) and HTML tags like `<code>` or `<table>` inside diagram labels are **not supported**: they show up as plain text. Simple formatting such as `<br>`, `<b>` and `<i>` works.
