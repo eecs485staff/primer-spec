@@ -30,7 +30,7 @@ Here's a demo diagram I created with filename `excalidraw-demo.excalidraw.png`. 
 
 # Mermaid
 
-[Mermaid](https://mermaid-js.github.io/mermaid/#/?id=diagram-types) lets you define diagrams (like flow charts and sequence diagrams) with easy-to-learn Markdown-ish syntax.
+[Mermaid](https://mermaid.js.org/intro/) lets you define diagrams (like flow charts and sequence diagrams) with easy-to-learn Markdown-ish syntax.
 
 This page contains some examples of how you can use Mermaid in your specs!
 
@@ -53,7 +53,7 @@ mermaid: true
 
 Primer Spec allows you to specify _titles_ and _descriptions_ for your diagrams. While they aren't required, we strongly encourage you to specify them since they are the only way a visually-impaired user can understand the content in the diagram.
 
-Specify them by adding `data-title` and `data-decsription` attributes to the diagram. For instance:
+Specify them by adding `data-title` and `data-description` attributes to the diagram. For instance:
 
 ````markdown
 ```mermaid
@@ -68,7 +68,7 @@ All of the demos on this site have titles and descriptions. We hope you'll inclu
 
 ## Flowcharts
 
-_Docs: [https://mermaid-js.github.io/mermaid/#/flowchart](https://mermaid-js.github.io/mermaid/#/flowchart)_
+_Docs: [https://mermaid.js.org/syntax/flowchart.html](https://mermaid.js.org/syntax/flowchart.html)_
 
 ### Basic example
 
@@ -103,18 +103,24 @@ graph TD;
 
 </details>
 
-### FontAwesome Icons
+### Themes and styles
+
+By default, diagrams follow the reader's light or dark mode. You can pick one of [Mermaid's themes](https://mermaid.js.org/config/theming.html) for a single diagram (it then applies in both light and dark mode), and style individual nodes with `classDef`:
 
 ```mermaid
-flowchart TD
-  B["fa:fa-hand-peace for peace"]
-  B-->C[fa:fa-ban forbidden]
-  B-->D(fa:fa-spinner);
-  B-->E(A fa:fa-camera-retro perhaps?);
+---
+config:
+  theme: forest
+---
+flowchart LR
+  Design --> Build --> Test
+  Test -->|bug found| Build
+  classDef highlight fill:#ffd866,stroke:#8a6d00,color:#000
+  class Test highlight
 ```
 {:
-  data-title="Diagram with font-awesome icons"
-  data-description="B says, 'Peace gesture for peace'. B links to three boxes: C (which says 'forbidden'), D (which has a spinner icon), and E (which says 'a picture perhaps?')."
+  data-title="A styled flowchart"
+  data-description="Design links to Build, which links to Test. Test links back to Build when a bug is found. Test is highlighted."
 }
 
 <details markdown="1">
@@ -122,21 +128,27 @@ flowchart TD
 
 ````markdown
 ```mermaid
-flowchart TD
-  B["fa:fa-hand-peace for peace"]
-  B-->C[fa:fa-ban forbidden]
-  B-->D("fa:fa-spinner ");
-  B-->E(A fa:fa-camera-retro perhaps?);
+---
+config:
+  theme: forest
+---
+flowchart LR
+  Design --> Build --> Test
+  Test -->|bug found| Build
+  classDef highlight fill:#ffd866,stroke:#8a6d00,color:#000
+  class Test highlight
 ```
 {:
-  data-title="Diagram with font-awesome icons"
-  data-description="B says, 'Peace gesture for peace'. B links to three boxes: C (which says 'forbidden'), D (which has a spinner icon), and E (which says 'a picture perhaps?')."
+  data-title="A styled flowchart"
+  data-description="Design links to Build, which links to Test. Test links back to Build when a bug is found. Test is highlighted."
 }
 ````
 
 </details>
 
-Look for FontAwesome icons on their website: [https://fontawesome.com/search?m=free](https://fontawesome.com/search?m=free)
+<div class="primer-spec-callout info" markdown="1">
+Icons (such as `fa:fa-car`) and HTML tags like `<code>` or `<table>` inside diagram labels are **not supported**: they show up as plain text. Simple formatting such as `<br>`, `<b>` and `<i>` works.
+</div>
 
 ### Subgraphs
 
@@ -191,7 +203,7 @@ flowchart TB
 
 ## Sequence Diagrams
 
-_Docs: [https://mermaid-js.github.io/mermaid/#/sequenceDiagram](https://mermaid-js.github.io/mermaid/#/sequenceDiagram)_
+_Docs: [https://mermaid.js.org/syntax/sequenceDiagram.html](https://mermaid.js.org/syntax/sequenceDiagram.html)_
 
 > A Sequence diagram is an interaction diagram that shows how processes operate with one another and in what order.
 
@@ -242,7 +254,7 @@ sequenceDiagram
 
 ## Class diagrams
 
-_Docs: [https://mermaid-js.github.io/mermaid/#/classDiagram](https://mermaid-js.github.io/mermaid/#/classDiagram)_
+_Docs: [https://mermaid.js.org/syntax/classDiagram.html](https://mermaid.js.org/syntax/classDiagram.html)_
 
 > "In software engineering, a class diagram in the Unified Modeling Language (UML) is a type of static structure diagram that describes the structure of a system by showing the system's classes, their attributes, operations (or methods), and the relationships among objects." Wikipedia
 
@@ -311,7 +323,7 @@ classDiagram
 
 ## State diagrams
 
-_Docs: [https://mermaid-js.github.io/mermaid/#/stateDiagram](https://mermaid-js.github.io/mermaid/#/stateDiagram)_
+_Docs: [https://mermaid.js.org/syntax/stateDiagram.html](https://mermaid.js.org/syntax/stateDiagram.html)_
 
 > "A state diagram is a type of diagram used in computer science and related fields to describe the behavior of systems. State diagrams require that the system described is composed of a finite number of states; sometimes, this is indeed the case, while at other times this is a reasonable abstraction." Wikipedia
 

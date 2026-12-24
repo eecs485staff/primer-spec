@@ -2,7 +2,6 @@
 import { RefObject } from 'preact';
 import * as JSXDom from 'jsx-dom';
 import { clsx } from 'clsx';
-import makeSvgIdsUnique from './makeSvgIdsUnique';
 
 /**
  * A custom hook that renders "mermaid code blocks" into actual mermaid
@@ -19,7 +18,9 @@ export default function useMermaidDiagrams(
     );
   }
 
-  if (!('mermaid' in window)) {
+  // (A heading titled "Mermaid" also defines `window.mermaid`, so check for the
+  // library's function rather than just the name.)
+  if (typeof window.mermaid?.render !== 'function') {
     return () => {};
   }
   // Remove any existing mermaid diagrams
@@ -30,6 +31,11 @@ export default function useMermaidDiagrams(
   const mermaidBlocks = mainElRef.current.querySelectorAll(
     'pre > code.language-mermaid',
   );
+  if (mermaidBlocks.length === 0) {
+    return () => {};
+  }
+  mermaid.initialize({ startOnLoad: false });
+
   mermaidBlocks.forEach((mermaidBlock, i) => {
     const content = (mermaidBlock as HTMLElement).innerText;
     const parent = mermaidBlock.parentElement as HTMLElement | null;
@@ -44,11 +50,10 @@ export default function useMermaidDiagrams(
     const variants = isDarkModeEnabled ? ['print', 'screen'] : ['screen'];
     variants.forEach((variant) => {
       const diagramID = `diagram-${i}${variant === 'print' ? '-print' : ''}`;
-      mermaid.mermaidAPI.initialize({
-        securityLevel: 'loose',
-        startOnLoad: false,
-        theme: variant === 'screen' && isDarkModeEnabled ? 'dark' : 'default',
-      });
+      // The (empty) output is added to the page right away to keep diagrams in
+      // place. If the diagrams are rendered again (say, the color mode changes)
+      // before this one finishes, it's filled after being removed from the page,
+      // which is harmless.
       const outputDiagram = (
         <div
           class={clsx('primer-spec-mermaid-output', {
@@ -62,48 +67,72 @@ export default function useMermaidDiagrams(
       );
       parent.after(outputDiagram);
 
-      mermaid.mermaidAPI.render(diagramID, content, (diagramHTML: string) => {
-        outputDiagram.innerHTML = diagramHTML;
-
-        const svgEl = outputDiagram.querySelector('svg');
-        if (svgEl == null) {
+      // A theme chosen in the diagram's own source takes priority over this one.
+      const theme =
+        variant === 'screen' && isDarkModeEnabled ? 'dark' : 'default';
+      mermaid
+        .render(diagramID, content, { config: { theme } })
+        .then(({ svg }) => {
+          outputDiagram.innerHTML = svg;
+          const svgEl = outputDiagram.querySelector('svg');
+          if (svgEl == null) {
+            throw new Error("The diagram didn't have an SVG.");
+          }
+          describeDiagram(svgEl, diagramID, {
+            title: parent.dataset['title'],
+            // If the spec author didn't add a description, use the diagram
+            // source code. (It isn't great, but it's better than nothing.)
+            description: parent.dataset['description'] || content,
+          });
+        })
+        .catch((error) => {
           console.warn(
-            "Primer Spec: Mermaid diagram didn't have an SVG. Please report this issue at github.com/eeccs485staff/primer-spec/issues. Thanks!",
+            "Primer Spec: Couldn't render a Mermaid diagram, so its source is shown instead.",
+            error,
           );
-          return;
-        }
-        // Mermaid reuses internal IDs (e.g. arrowhead markers) across diagrams.
-        // Make them unique so that this copy doesn't borrow another copy's
-        // markers (the print copy would otherwise get the dark-mode arrowheads).
-        makeSvgIdsUnique(svgEl);
-        // Make diagrams a bit more accessible to screen readers.
-        // Based on pattern 11 from: https://www.deque.com/blog/creating-accessible-svgs/
-        svgEl.setAttribute('role', 'img');
-        // (1) If the spec author added a title, make it available.
-        if (parent.dataset['title']) {
-          svgEl.insertBefore(
-            <title id={`${diagramID}-title`}>{parent.dataset['title']}</title>,
-            svgEl.firstChild,
-          );
-        }
-        // (2) If the spec author added a description, make it available.
-        //     Otherwise, use the diagram source code. (It isn't great, but it's
-        //     better than nothing.)
-        let description = parent.dataset['description'];
-        if (!description) {
-          description = content;
-        }
-        svgEl.insertBefore(
-          <desc id={`${diagramID}-desc`}>{description}</desc>,
-          svgEl.firstChild,
-        );
-        svgEl.setAttribute(
-          'aria-labelledby',
-          `${diagramID}-title ${diagramID}-desc`,
-        );
-      });
+          outputDiagram.remove();
+          parent.style.display = '';
+        });
     });
   });
 
   return () => {};
+}
+
+/**
+ * Makes diagrams a bit more accessible to screen readers.
+ * Based on pattern 11 from: https://www.deque.com/blog/creating-accessible-svgs/
+ *
+ * Mermaid adds its own `<title>` and `<desc>` if the diagram's source has
+ * `accTitle` / `accDescr`. The spec author's `data-title` / `data-description`
+ * replace those.
+ */
+function describeDiagram(
+  svgEl: SVGElement,
+  diagramID: string,
+  { title, description }: { title?: string; description: string },
+) {
+  const upsert = (tag: 'title' | 'desc', text: string) => {
+    let el = svgEl.querySelector(`:scope > ${tag}`);
+    if (!el) {
+      el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      svgEl.insertBefore(el, svgEl.firstChild);
+    }
+    el.id = `${diagramID}-${tag}`;
+    el.textContent = text;
+  };
+
+  svgEl.setAttribute('role', 'img');
+  if (!svgEl.querySelector(':scope > desc')) {
+    upsert('desc', description);
+  }
+  if (title) {
+    upsert('title', title);
+    upsert('desc', description);
+  }
+  const labelledBy = Array.from(
+    svgEl.querySelectorAll(':scope > title, :scope > desc'),
+    (el) => el.id,
+  );
+  svgEl.setAttribute('aria-labelledby', labelledBy.join(' '));
 }
