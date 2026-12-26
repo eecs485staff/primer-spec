@@ -263,6 +263,19 @@ $INFO_BORDER_COLOR: rgba(4, 66, 137, 0.2);
     }
   }
 
+  // A page with no headings has nothing to expand, so hide its arrow. The
+  // arrow keeps its space, to stay aligned with the other pages.
+  details > &-sitemap-empty {
+    cursor: default;
+
+    &::marker {
+      color: transparent;
+    }
+    &::-webkit-details-marker /* Safari */ {
+      visibility: hidden;
+    }
+  }
+
   details > &-sitemap-external {
     // Don't include a list item icon for external links.
     // Based on: https://stackoverflow.com/a/66814239

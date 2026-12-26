@@ -1,4 +1,5 @@
 import { h, Fragment } from 'preact';
+import { clsx } from 'clsx';
 import Config from '../../Config';
 import getSitemapName from './getSitemapName';
 
@@ -6,7 +7,12 @@ import IconType from '../common/IconType';
 
 import type { SitemapType } from './getSitemapUrls';
 
-type PropsType = { sitemap?: null | SitemapType; children: h.JSX.Element };
+type PropsType = {
+  sitemap?: null | SitemapType;
+  /** Whether the current page has anything to list under its sitemap entry. */
+  hasTocEntries: boolean;
+  children: h.JSX.Element;
+};
 
 export default function SidebarContent(props: PropsType): h.JSX.Element {
   if (props.sitemap == null) {
@@ -21,11 +27,15 @@ export default function SidebarContent(props: PropsType): h.JSX.Element {
 
   return (
     <Fragment>
-      <Sitemap sitemap={props.sitemap}>
+      <Sitemap sitemap={props.sitemap} hasTocEntries={props.hasTocEntries}>
         {isRootPageCurrent ? undefined : props.children}
       </Sitemap>
       <hr />
-      <SitemapPage page={props.sitemap.rootPage} dedent>
+      <SitemapPage
+        page={props.sitemap.rootPage}
+        hasTocEntries={props.hasTocEntries}
+        dedent
+      >
         {isRootPageCurrent ? props.children : undefined}
       </SitemapPage>
     </Fragment>
@@ -34,6 +44,7 @@ export default function SidebarContent(props: PropsType): h.JSX.Element {
 
 function Sitemap(props: {
   sitemap: SitemapType;
+  hasTocEntries: boolean;
   children?: h.JSX.Element;
 }): h.JSX.Element {
   const shouldDedentSitemap = Config.SITEMAP_LABEL == null;
@@ -43,6 +54,7 @@ function Sitemap(props: {
         <SitemapPage
           key={sitePage.url}
           page={sitePage}
+          hasTocEntries={props.hasTocEntries}
           dedent={shouldDedentSitemap}
         >
           {sitePage.current ? props.children : undefined}
@@ -72,6 +84,7 @@ function Sitemap(props: {
 function SitemapPage(props: {
   page: SitemapPageInfoType;
   dedent?: boolean;
+  hasTocEntries: boolean;
   children: h.JSX.Element | undefined;
 }): h.JSX.Element {
   const title =
@@ -87,7 +100,16 @@ function SitemapPage(props: {
         open
         class={props.dedent ? 'left-space-fix' : 'primer-spec-toc-sitemap-item'}
       >
-        <summary class="left-space-fix primer-spec-toc-active">{title}</summary>
+        <summary
+          class={clsx('left-space-fix primer-spec-toc-active', {
+            'primer-spec-toc-sitemap-empty': !props.hasTocEntries,
+          })}
+          // With nothing to expand, the entry shouldn't act like a toggle.
+          tabIndex={props.hasTocEntries ? undefined : -1}
+          onClick={props.hasTocEntries ? undefined : (e) => e.preventDefault()}
+        >
+          {title}
+        </summary>
         {props.children}
       </details>
     );
