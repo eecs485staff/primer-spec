@@ -133,6 +133,7 @@ version_string: v1.11
                 {%- assign defaultCodeblockVariant = site.primerSpec.defaultCodeblockVariant -%}
                 {%- endif -%}
                 defaultCodeblockVariant: "{{ defaultCodeblockVariant | default: 'enhanced' }}",
+                telemetryUrl: {% if site.primerSpec.telemetryUrl and jekyll.environment != "dev" and jekyll.environment != "site-preview" %}{{ site.primerSpec.telemetryUrl | jsonify }}{% else %}null{% endif %},
                 disableJokes: {{ site.primerSpec.disableJokes | default: false }}
             };
         </script>

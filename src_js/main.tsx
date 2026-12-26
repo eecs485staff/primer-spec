@@ -3,6 +3,7 @@ import { h, render } from 'preact';
 import PrimerSpec from './components/PrimerSpec';
 import Config from './Config';
 import { updateTheme } from './subthemes';
+import { startTelemetrySession } from './utils/telemetrySession';
 
 /**
  * The entry point to the Primer Spec JS.
@@ -49,6 +50,8 @@ function main() {
     .addListener(() => updateTheme());
 
   render(<PrimerSpec contentHTML={main_content_html} />, app_container_node);
+  // Anonymous usage counts, only for sites that have opted in.
+  startTelemetrySession();
 
   // To make the theme more discoverable for potential contributors:
   console.info(

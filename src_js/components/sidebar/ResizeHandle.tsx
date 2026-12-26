@@ -10,6 +10,7 @@ import {
   useCallback,
 } from 'preact/hooks';
 import Storage from '../../utils/Storage';
+import { recordTelemetryEventOnce } from '../../utils/telemetrySession';
 
 type PropsType = {
   sidebarRef: RefObject<HTMLElement | null>;
@@ -95,7 +96,12 @@ export function ResizeHandle({ sidebarRef }: PropsType): h.JSX.Element {
       }
     };
 
-    const onMouseUp = () => {
+    const onMouseUp = (e: MouseEvent) => {
+      const { startCursorScreenX } = resize_data_ref.current;
+      if (startCursorScreenX && Math.abs(e.screenX - startCursorScreenX) > 3) {
+        // The reader dragged the handle (not just clicked it).
+        recordTelemetryEventOnce('sidebar:resize');
+      }
       const mainContentMargin = getMainContentMarginPx();
       if (mainContentMargin != null) {
         // Freeze the main content margin. This value is rendered in a

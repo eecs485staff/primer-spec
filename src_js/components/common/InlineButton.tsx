@@ -51,6 +51,8 @@ export type InlineLinkButtonPropsType = {
   href: string;
   download?: string | boolean;
   ariaLabel?: string;
+  /** Called when the link is clicked, before it is followed. */
+  onActivate?: () => void;
 };
 
 export function InlineLinkButton(
@@ -64,6 +66,7 @@ export function InlineLinkButton(
         href={props.href}
         onClick={(event) => {
           event.preventDefault();
+          props.onActivate?.();
           openExternalLink({ url: props.href, download: props.download });
         }}
         aria-label={props.ariaLabel}
