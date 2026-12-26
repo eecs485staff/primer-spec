@@ -66,7 +66,7 @@ function insertToggleIfNeeded() {
 
   const button = toggle.querySelector('button');
   button?.setAttribute('aria-label', 'Spec Shorts');
-  button?.classList.add(...TOOLTIP_CLASSES, 'tooltipped-s');
+  button?.classList.add(...TOOLTIP_CLASSES, 'tooltipped-w');
   button?.addEventListener('click', togglePopover);
 }
 
