@@ -290,7 +290,7 @@ correct contents for `_config.yml`.
 
 #### `mermaid`: Boolean
 
-Render diagrams using [Mermaid syntax and rendering](https://mermaid-js.github.io/mermaid/#/?id=diagram-types). Defaults to `false`.
+Render diagrams using [Mermaid syntax and rendering](https://mermaid.js.org/intro/). Defaults to `false`.
 
 Here is an example of a MarkDown file with Mermaid diagrams:
 
@@ -320,6 +320,13 @@ graph TD;
 <!-- prettier-ignore-end -->
 
 Check out the [demo](https://eecs485staff.github.io/primer-spec/demo/diagrams.html#mermaid) for inspiration and for links to Mermaid's syntax documentation.
+
+Primer Spec uses Mermaid 13. A few things to know:
+
+- To change how one diagram looks, use `classDef` and `style`. You can also set a [theme](https://mermaid.js.org/config/theming.html) in the diagram's frontmatter, but it then applies in both light and dark mode, and light themes are hard to read in dark mode.
+- Icons (such as `fa:fa-car`) and HTML tags like `<code>` or `<table>` in labels aren't supported. `<br>`, `<b>` and `<i>` work.
+- Side-by-side subgraphs that aren't connected are placed in the order you write them.
+- If a diagram has a syntax error, readers see its source instead.
 
 #### `defaultCodeblockVariant`: CodeblockVariant (String)
 
