@@ -1,6 +1,7 @@
 /** @jsx JSXDom.h */
 import * as JSXDom from 'jsx-dom';
 import { insertPopoverDarkModeStylesOnce } from './utils/popover_dark_mode_styles';
+import { playShortsMusic } from './utils/shorts_music';
 import { insertShortsStylesOnce } from './utils/shorts_styles';
 import { Short, splitIntoShorts } from './utils/split_into_shorts';
 
@@ -37,6 +38,19 @@ const COMMENTS = [
   'me reading this the night before',
   'who’s still here after the deadline',
 ];
+
+// Clickbait for the captions, and a sticker to go with each.
+const HOOKS = [
+  ['wait for it…', '👀'],
+  ['POV: it’s due at 11:59pm', '⏰'],
+  ['nobody is talking about this', '🤫'],
+  ['you NEED to see this part', '🔥'],
+  ['this changed everything', '🤯'],
+  ['save this for later (you won’t)', '📌'],
+  ['the last line is wild', '😳'],
+];
+// Number of color schemes in the styles.
+const THEME_COUNT = 6;
 
 export default async function AprilFoolsShortsPlugin(): Promise<void> {
   insertPopoverDarkModeStylesOnce();
@@ -119,7 +133,23 @@ function openShorts() {
   const returnFocusTo = document.activeElement as HTMLElement | null;
   const previousOverflow = document.documentElement.style.overflow;
 
+  let stopMusic: null | (() => void) = null;
+  const toggleMusic = (button: HTMLButtonElement) => {
+    if (stopMusic) {
+      stopMusic();
+      stopMusic = null;
+    } else {
+      stopMusic = playShortsMusic();
+    }
+    const playing = stopMusic != null;
+    button.setAttribute('aria-label', playing ? 'Mute' : 'Play music');
+    button.replaceChildren(
+      <i class={playing ? 'fas fa-volume-up' : 'fas fa-volume-mute'} />,
+    );
+  };
+
   const close = (anchor?: string) => {
+    stopMusic?.();
     feed.remove();
     document.documentElement.style.overflow = previousOverflow;
     document.removeEventListener('keydown', handleKeyDown);
@@ -144,6 +174,27 @@ function openShorts() {
       >
         <i class="fas fa-times" />
       </button>
+      <button
+        class="shorts-music tooltipped tooltipped-no-delay tooltipped-s"
+        aria-label="Play music"
+        onClick={(event) =>
+          toggleMusic(event.currentTarget as HTMLButtonElement)
+        }
+      >
+        <i class="fas fa-volume-mute" />
+      </button>
+      <div
+        class="shorts-progress"
+        role="progressbar"
+        aria-label="Progress"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={0}
+      >
+        <div class="shorts-progress-fill">
+          <span aria-hidden="true">🎓</span>
+        </div>
+      </div>
       <div class="shorts-nav">
         <button
           class="shorts-previous tooltipped tooltipped-no-delay tooltipped-w"
@@ -164,11 +215,13 @@ function openShorts() {
       <div class="shorts-scroller" tabIndex={-1}>
         {shorts.map((short, i) => renderCard(short, i, shorts.length, close))}
         <section class="shorts-card shorts-end">
-          <h2>You’re all caught up 🎉</h2>
-          <p>Now go read the actual spec.</p>
-          <button class="btn btn-primary" onClick={() => close()}>
-            Back to the spec
-          </button>
+          <div class="shorts-frame shorts-theme-0">
+            <h2>You’re all caught up 🎉</h2>
+            <p>Now go read the actual spec.</p>
+            <button class="btn" onClick={() => close()}>
+              Back to the spec
+            </button>
+          </div>
         </section>
       </div>
     </div>
@@ -190,7 +243,17 @@ function openShorts() {
     const { scrollTop, clientHeight, scrollHeight } = scroller;
     previous.disabled = scrollTop <= 1;
     next.disabled = scrollTop + clientHeight >= scrollHeight - 1;
+    updateProgress();
   });
+  const progress = feed.querySelector('.shorts-progress') as HTMLElement;
+  const updateProgress = () => {
+    const { scrollTop, clientHeight, scrollHeight } = scroller;
+    const scrollable = scrollHeight - clientHeight;
+    const percent =
+      scrollable > 0 ? Math.round((100 * scrollTop) / scrollable) : 0;
+    progress.setAttribute('aria-valuenow', String(percent));
+    progress.style.setProperty('--shorts-progress', `${percent}%`);
+  };
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'Escape') {
       close();
@@ -215,7 +278,25 @@ function openShorts() {
   document.addEventListener('keydown', handleKeyDown);
   document.documentElement.style.overflow = 'hidden';
   document.body.appendChild(feed);
+  animateCardsInView(scroller);
   scroller.focus();
+}
+
+/** Mark the card on screen, so that its content pops in. */
+function animateCardsInView(scroller: HTMLElement) {
+  if (typeof window.IntersectionObserver !== 'function') {
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) =>
+        entry.target.classList.toggle('is-active', entry.isIntersecting),
+      ),
+    { root: scroller, threshold: 0.6 },
+  );
+  for (const card of scroller.children) {
+    observer.observe(card);
+  }
 }
 
 function renderCard(
@@ -229,16 +310,26 @@ function renderCard(
   const likeCount = <span>{formatCount(likes)}</span>;
   const comment = <p class="shorts-comment" role="status" />;
 
+  const [hook, sticker] = HOOKS[index % HOOKS.length];
   return (
-    <section class="shorts-card">
-      <div class="shorts-header">
-        <span>
-          {index + 1} / {total}
+    <section class="shorts-card" aria-label={`${index + 1} of ${total}`}>
+      <div class={`shorts-frame shorts-theme-${index % THEME_COUNT}`}>
+        <h2 class="shorts-title">
+          <span>{short.heading || document.title}</span>
+        </h2>
+        <div class="shorts-middle">
+          <div class="shorts-body markdown-body">
+            {short.blocks.map(copyBlock)}
+          </div>
+        </div>
+        <div class="shorts-caption">
+          <strong>@the.spec</strong> {hook}
+          {comment}
+        </div>
+        <span class="shorts-sticker" aria-hidden="true">
+          {sticker}
         </span>
-        <h2>{short.heading || document.title}</h2>
       </div>
-      <div class="shorts-body markdown-body">{short.blocks.map(copyBlock)}</div>
-      {comment}
       <div class="shorts-actions">
         <button
           class="tooltipped tooltipped-no-delay tooltipped-w"
