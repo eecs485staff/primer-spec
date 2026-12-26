@@ -25,6 +25,7 @@ const PLUGIN_IDS = [
   'halloween',
   'april_fools_languages',
   'april_fools_star_wars',
+  'april_fools_shorts',
 ];
 
 const pluginsPromises = PLUGIN_IDS.filter((pluginId) =>

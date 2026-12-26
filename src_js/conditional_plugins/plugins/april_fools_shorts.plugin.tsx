@@ -1,0 +1,242 @@
+/** @jsx JSXDom.h */
+import * as JSXDom from 'jsx-dom';
+import { insertPopoverDarkModeStylesOnce } from './utils/popover_dark_mode_styles';
+import { insertShortsStylesOnce } from './utils/shorts_styles';
+import { Short, splitIntoShorts } from './utils/split_into_shorts';
+
+const TOGGLE_ID = 'primer-spec-april-fools-shorts-toggle';
+const POPOVER_ID = 'primer-spec-april-fools-shorts-popover';
+const FEED_ID = 'primer-spec-april-fools-shorts';
+
+const COMMENTS = [
+  'first!',
+  'is this on the exam?',
+  'wait, it’s due WHEN?',
+  'the autograder did not like this',
+  'part 2??',
+  'me reading this the night before',
+  'who’s still here after the deadline',
+];
+
+export default async function AprilFoolsShortsPlugin(): Promise<void> {
+  insertPopoverDarkModeStylesOnce();
+  insertToggleIfNeeded();
+}
+
+function insertToggleIfNeeded() {
+  if (document.getElementById(TOGGLE_ID) != null) {
+    return;
+  }
+  const settingsToggle = document.querySelector('#primer-spec-settings-toggle');
+  const settingsButton = settingsToggle?.querySelector(
+    '.primer-spec-hoverable',
+  );
+  if (!settingsToggle || !settingsButton) {
+    console.warn(
+      'Primer Spec: April Fools Shorts joke: Could not find the settings toggle button',
+    );
+    return;
+  }
+
+  const toggle = settingsButton.cloneNode(true) as HTMLElement;
+  toggle.id = TOGGLE_ID;
+  toggle.style.paddingRight = '1em';
+  const icon = toggle.querySelector('i.fa-cog');
+  icon?.classList.remove('fa-cog');
+  icon?.classList.add('fa-mobile-alt');
+  settingsToggle.prepend(toggle);
+
+  const button = toggle.querySelector('button');
+  button?.setAttribute('aria-label', 'Spec Shorts');
+  button?.addEventListener('click', togglePopover);
+}
+
+function togglePopover() {
+  const existingPopover = document.getElementById(POPOVER_ID);
+  if (existingPopover) {
+    existingPopover.remove();
+    return;
+  }
+
+  document.querySelector('header.primer-spec-topbar')?.appendChild(
+    <div
+      id={POPOVER_ID}
+      class="Popover position-absolute"
+      style="right: 8em; pointer-events: auto;"
+    >
+      <div class="Popover-message Popover-message--right-top p-4 mr-2 Box color-shadow-large">
+        <button
+          class="btn-link position-absolute primer-spec-hoverable"
+          style="top: 0.25em; right: 0.5em; font-size: 20px;"
+          aria-label="Close"
+          onClick={togglePopover}
+        >
+          <i class="fas fa-times" />
+        </button>
+        <h4 class="mb-2">April Fools!</h4>
+        <p>Attention span running low? Read this spec as short clips.</p>
+        <button
+          class="btn btn-primary"
+          onClick={() => {
+            togglePopover();
+            openShorts();
+          }}
+        >
+          Watch Spec Shorts
+        </button>
+      </div>
+    </div>,
+  );
+}
+
+function openShorts() {
+  const content = document.querySelector('#primer-spec-preact-main-content');
+  if (!content || document.getElementById(FEED_ID)) {
+    return;
+  }
+  insertShortsStylesOnce();
+
+  const shorts = splitIntoShorts(content);
+  const returnFocusTo = document.activeElement as HTMLElement | null;
+  const previousOverflow = document.documentElement.style.overflow;
+
+  const close = (anchor?: string) => {
+    feed.remove();
+    document.documentElement.style.overflow = previousOverflow;
+    document.removeEventListener('keydown', handleKeyDown);
+    if (anchor) {
+      document.getElementById(anchor)?.scrollIntoView();
+    } else {
+      returnFocusTo?.focus();
+    }
+  };
+
+  const feed = (
+    <div
+      id={FEED_ID}
+      class="no-print"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Spec Shorts"
+    >
+      <button class="shorts-close" aria-label="Close Spec Shorts">
+        <i class="fas fa-times" />
+      </button>
+      <div class="shorts-scroller" tabIndex={-1}>
+        {shorts.map((short, i) => renderCard(short, i, shorts.length, close))}
+        <section class="shorts-card shorts-end">
+          <h2>You’re all caught up 🎉</h2>
+          <p>Now go read the actual spec.</p>
+          <button class="btn btn-primary" onClick={() => close()}>
+            Back to the spec
+          </button>
+        </section>
+      </div>
+    </div>
+  ) as HTMLElement;
+
+  const scroller = feed.querySelector('.shorts-scroller') as HTMLElement;
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      close();
+      return;
+    }
+    const onButton = (event.target as HTMLElement | null)?.closest('button');
+    let direction = 0;
+    if (['ArrowDown', 'PageDown', 'j'].includes(event.key)) {
+      direction = 1;
+    } else if (['ArrowUp', 'PageUp', 'k'].includes(event.key)) {
+      direction = -1;
+    } else if (event.key === ' ' && !onButton) {
+      direction = event.shiftKey ? -1 : 1;
+    }
+    if (direction !== 0) {
+      event.preventDefault();
+      const reduceMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches;
+      scroller.scrollBy({
+        top: direction * scroller.clientHeight,
+        behavior: reduceMotion ? 'auto' : 'smooth',
+      });
+    }
+  };
+
+  feed.querySelector('.shorts-close')?.addEventListener('click', () => close());
+  document.addEventListener('keydown', handleKeyDown);
+  document.documentElement.style.overflow = 'hidden';
+  document.body.appendChild(feed);
+  scroller.focus();
+}
+
+function renderCard(
+  short: Short,
+  index: number,
+  total: number,
+  close: (anchor?: string) => void,
+) {
+  // Made-up, but the same every time.
+  let likes = ((index + 3) * 7919) % 9000;
+  const likeCount = <span>{formatCount(likes)}</span>;
+  const comment = <p class="shorts-comment" role="status" />;
+
+  return (
+    <section class="shorts-card">
+      <div class="shorts-header">
+        <span>
+          {index + 1} / {total}
+        </span>
+        <h2>{short.heading || document.title}</h2>
+      </div>
+      <div class="shorts-body markdown-body">{short.blocks.map(copyBlock)}</div>
+      {comment}
+      <div class="shorts-actions">
+        <button
+          aria-label="Like"
+          aria-pressed="false"
+          onClick={(event) => {
+            const button = event.currentTarget as HTMLButtonElement;
+            const liked = button.getAttribute('aria-pressed') !== 'true';
+            button.setAttribute('aria-pressed', String(liked));
+            likes += liked ? 1 : -1;
+            likeCount.textContent = formatCount(likes);
+          }}
+        >
+          <i class="fas fa-heart" />
+          {likeCount}
+        </button>
+        <button
+          aria-label="Comments"
+          onClick={() => {
+            comment.textContent = `💬 ${COMMENTS[index % COMMENTS.length]}`;
+          }}
+        >
+          <i class="fas fa-comment" />
+          <span>{(index % 40) + 2}</span>
+        </button>
+        <button aria-label="Show in spec" onClick={() => close(short.anchor)}>
+          <i class="fas fa-book-open" />
+          <span>Spec</span>
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function copyBlock(block: HTMLElement): HTMLElement {
+  const copy = block.cloneNode(true) as HTMLElement;
+  // IDs must stay unique in the page. Diagrams are the exception: their styles
+  // are tied to their IDs.
+  for (const el of [copy, ...copy.querySelectorAll('[id]')]) {
+    if (!el.closest('svg')) {
+      el.removeAttribute('id');
+    }
+  }
+  // Buttons on the page (like "Copy") don't work in a copy.
+  copy.querySelectorAll('button, a.anchorjs-link').forEach((el) => el.remove());
+  return copy;
+}
+
+function formatCount(count: number): string {
+  return count < 1000 ? `${count}` : `${(count / 1000).toFixed(1)}K`;
+}
