@@ -54,6 +54,8 @@ ${THEMES.map(
 ).join('\n')}
 ${FEED} .shorts-title {
   margin: 0 0 12px;
+  padding: 0 44px;
+  overflow-wrap: anywhere;
   text-align: center;
   font: 30px/1.3 Impact, "Arial Narrow Bold", "Arial Black", sans-serif;
   letter-spacing: 0.02em;
@@ -147,6 +149,11 @@ ${FEED} .shorts-actions i {
   font-size: 20px;
   text-shadow: none;
 }
+${FEED} .shorts-actions span {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.65);
+}
 ${FEED} [aria-pressed="true"] .fa-heart {
   color: #ff3b6b;
 }
@@ -172,11 +179,11 @@ ${FEED} .shorts-music {
 }
 ${FEED} .shorts-progress {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 6px;
+  left: 10px;
+  right: 10px;
   z-index: 1;
-  height: 5px;
+  height: 4px;
   background: rgba(255, 255, 255, 0.3);
 }
 ${FEED} .shorts-progress-fill {
@@ -188,8 +195,9 @@ ${FEED} .shorts-progress-fill {
 ${FEED} .shorts-progress-fill span {
   position: absolute;
   right: -10px;
-  top: -5px;
-  font-size: 14px;
+  top: -6px;
+  font-size: 13px;
+  line-height: 16px;
 }
 ${FEED} .shorts-nav {
   display: none;
