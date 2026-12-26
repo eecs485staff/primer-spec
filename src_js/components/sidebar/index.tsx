@@ -9,7 +9,9 @@ import {
 import IconType from '../common/IconType';
 import InlineNavButton from '../common/InlineNavButton';
 import InlineButton from '../common/InlineButton';
-import TableOfContents from './table_of_contents/TableOfContents';
+import TableOfContents, {
+  getTocHeadings,
+} from './table_of_contents/TableOfContents';
 import { usePrintInProgress } from '../../utils/hooks/print';
 import Storage from '../../utils/Storage';
 import SidebarContent from './SidebarContent';
@@ -96,6 +98,10 @@ export default function Sidebar(props: SidebarProps): h.JSX.Element {
     return <div />;
   }
 
+  const contentNode = document.body.querySelector(props.contentNodeSelector);
+  const hasTocEntries =
+    contentNode != null && getTocHeadings(contentNode).length > 0;
+
   // The explicit onClick handler is needed to force Safari (iOS) to propagate
   // click events for the sidebar.
   // We use an <aside> element to indicate to screen-readers that the Sidebar
@@ -129,7 +135,7 @@ export default function Sidebar(props: SidebarProps): h.JSX.Element {
           />
         </h2>
         <br />
-        <SidebarContent sitemap={sitemapUrls}>
+        <SidebarContent sitemap={sitemapUrls} hasTocEntries={hasTocEntries}>
           <TableOfContents
             contentNodeSelector={props.contentNodeSelector}
             isSmallScreen={props.isSmallScreen}

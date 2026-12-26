@@ -78,11 +78,7 @@ function generateTocNodesForContentNode(
     );
   }
 
-  const headings = [
-    ...contentNode.querySelectorAll('h1, h2, h3, h4, h5, h6'),
-  ].filter(
-    (heading) => !heading.classList.contains('primer-spec-toc-ignore'),
-  ) as HTMLElement[];
+  const headings = getTocHeadings(contentNode);
 
   // Initialize activeHeadingIndex to the last index. If there are no active
   // headings below the threshold, we should be highlighting this section.
@@ -96,6 +92,13 @@ function generateTocNodesForContentNode(
   }
 
   return generateTocNodes(headings, activeHeadingIndex);
+}
+
+/** The headings within `contentNode` that are listed in the Table of Contents. */
+export function getTocHeadings(contentNode: Element): HTMLElement[] {
+  return [...contentNode.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(
+    (heading) => !heading.classList.contains('primer-spec-toc-ignore'),
+  ) as HTMLElement[];
 }
 
 /**
