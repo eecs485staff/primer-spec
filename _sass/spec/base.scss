@@ -918,6 +918,27 @@ div.primer-spec-callout {
   }
 }
 
+.tooltipped-e:hover,
+.tooltipped-e:focus {
+  &::before {
+    color: var(--tooltip-background-color);
+    border-right-color: var(--tooltip-background-color);
+  }
+  &::after {
+    color: var(--tooltip-color);
+    background-color: var(--tooltip-background-color);
+    border-color: var(--tooltip-background-color);
+  }
+}
+
+// Without a mouse, the tooltips of these buttons would stay up after a tap.
+@media (hover: none) {
+  .primer-spec-hoverable.tooltipped::before,
+  .primer-spec-hoverable.tooltipped::after {
+    display: none !important;
+  }
+}
+
 /**
  * IMAGES
  */
