@@ -92,6 +92,42 @@ const STYLES = `
   font-size: 22px;
   cursor: pointer;
 }
+#primer-spec-april-fools-shorts .shorts-nav {
+  display: none;
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+  gap: 16px;
+}
+#primer-spec-april-fools-shorts .shorts-nav button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #24292e;
+  font-size: 20px;
+  cursor: pointer;
+}
+#primer-spec-april-fools-shorts .shorts-nav button:disabled {
+  background: #6e7681;
+  cursor: default;
+}
+/* Wide screens have room for arrows beside the cards. */
+@media (min-width: 700px) {
+  #primer-spec-april-fools-shorts .shorts-nav {
+    display: flex;
+  }
+}
+/* Without a mouse, a tooltip would stay up after a tap. */
+@media (hover: none) {
+  #primer-spec-april-fools-shorts .tooltipped::before,
+  #primer-spec-april-fools-shorts .tooltipped::after {
+    display: none !important;
+  }
+}
 #primer-spec-april-fools-shorts .shorts-end {
   align-items: center;
   justify-content: center;

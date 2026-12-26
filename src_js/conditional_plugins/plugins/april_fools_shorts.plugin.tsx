@@ -8,6 +8,26 @@ const TOGGLE_ID = 'primer-spec-april-fools-shorts-toggle';
 const POPOVER_ID = 'primer-spec-april-fools-shorts-popover';
 const FEED_ID = 'primer-spec-april-fools-shorts';
 
+// Our own "short video" icon: a play button in an upright frame.
+const SHORTS_ICON = (
+  <svg
+    viewBox="0 0 24 24"
+    width="1em"
+    height="1em"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.25"
+    stroke-linejoin="round"
+    style="vertical-align: -0.125em"
+    aria-hidden="true"
+  >
+    <rect x="3.5" y="1.5" width="17" height="21" rx="5" />
+    <path d="M10 8.5v7l5.5-3.5z" fill="currentColor" />
+  </svg>
+) as Element;
+
+const TOOLTIP_CLASSES = ['tooltipped', 'tooltipped-no-delay'];
+
 const COMMENTS = [
   'first!',
   'is this on the exam?',
@@ -41,13 +61,12 @@ function insertToggleIfNeeded() {
   const toggle = settingsButton.cloneNode(true) as HTMLElement;
   toggle.id = TOGGLE_ID;
   toggle.style.paddingRight = '1em';
-  const icon = toggle.querySelector('i.fa-cog');
-  icon?.classList.remove('fa-cog');
-  icon?.classList.add('fa-mobile-alt');
+  toggle.querySelector('i.fa-cog')?.replaceWith(SHORTS_ICON);
   settingsToggle.prepend(toggle);
 
   const button = toggle.querySelector('button');
   button?.setAttribute('aria-label', 'Spec Shorts');
+  button?.classList.add(...TOOLTIP_CLASSES, 'tooltipped-s');
   button?.addEventListener('click', togglePopover);
 }
 
@@ -119,9 +138,29 @@ function openShorts() {
       aria-modal="true"
       aria-label="Spec Shorts"
     >
-      <button class="shorts-close" aria-label="Close Spec Shorts">
+      <button
+        class="shorts-close tooltipped tooltipped-no-delay tooltipped-w"
+        aria-label="Close (Esc)"
+      >
         <i class="fas fa-times" />
       </button>
+      <div class="shorts-nav">
+        <button
+          class="shorts-previous tooltipped tooltipped-no-delay tooltipped-w"
+          aria-label="Previous (↑)"
+          disabled
+          onClick={() => advance(-1)}
+        >
+          <i class="fas fa-chevron-up" />
+        </button>
+        <button
+          class="shorts-next tooltipped tooltipped-no-delay tooltipped-w"
+          aria-label="Next (↓)"
+          onClick={() => advance(1)}
+        >
+          <i class="fas fa-chevron-down" />
+        </button>
+      </div>
       <div class="shorts-scroller" tabIndex={-1}>
         {shorts.map((short, i) => renderCard(short, i, shorts.length, close))}
         <section class="shorts-card shorts-end">
@@ -136,6 +175,22 @@ function openShorts() {
   ) as HTMLElement;
 
   const scroller = feed.querySelector('.shorts-scroller') as HTMLElement;
+  const advance = (direction: number) => {
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    scroller.scrollBy({
+      top: direction * scroller.clientHeight,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+  };
+  const previous = feed.querySelector('.shorts-previous') as HTMLButtonElement;
+  const next = feed.querySelector('.shorts-next') as HTMLButtonElement;
+  scroller.addEventListener('scroll', () => {
+    const { scrollTop, clientHeight, scrollHeight } = scroller;
+    previous.disabled = scrollTop <= 1;
+    next.disabled = scrollTop + clientHeight >= scrollHeight - 1;
+  });
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'Escape') {
       close();
@@ -152,13 +207,7 @@ function openShorts() {
     }
     if (direction !== 0) {
       event.preventDefault();
-      const reduceMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)',
-      ).matches;
-      scroller.scrollBy({
-        top: direction * scroller.clientHeight,
-        behavior: reduceMotion ? 'auto' : 'smooth',
-      });
+      advance(direction);
     }
   };
 
@@ -192,6 +241,7 @@ function renderCard(
       {comment}
       <div class="shorts-actions">
         <button
+          class="tooltipped tooltipped-no-delay tooltipped-w"
           aria-label="Like"
           aria-pressed="false"
           onClick={(event) => {
@@ -206,6 +256,7 @@ function renderCard(
           {likeCount}
         </button>
         <button
+          class="tooltipped tooltipped-no-delay tooltipped-w"
           aria-label="Comments"
           onClick={() => {
             comment.textContent = `💬 ${COMMENTS[index % COMMENTS.length]}`;
@@ -214,7 +265,11 @@ function renderCard(
           <i class="fas fa-comment" />
           <span>{(index % 40) + 2}</span>
         </button>
-        <button aria-label="Show in spec" onClick={() => close(short.anchor)}>
+        <button
+          class="tooltipped tooltipped-no-delay tooltipped-w"
+          aria-label="Show in spec"
+          onClick={() => close(short.anchor)}
+        >
           <i class="fas fa-book-open" />
           <span>Spec</span>
         </button>
