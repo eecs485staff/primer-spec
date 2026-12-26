@@ -357,3 +357,111 @@ stateDiagram
 ````
 
 </details>
+
+## Entity-relationship diagrams
+
+_Docs: [https://mermaid.js.org/syntax/entityRelationshipDiagram.html](https://mermaid.js.org/syntax/entityRelationshipDiagram.html)_
+
+```mermaid
+erDiagram
+  USERS ||--o{ POSTS : writes
+  USERS ||--o{ COMMENTS : writes
+  POSTS ||--o{ COMMENTS : has
+  USERS {
+    string username PK
+    string fullname
+  }
+  POSTS {
+    int postid PK
+    string owner FK
+    string filename
+  }
+  COMMENTS {
+    int commentid PK
+    int postid FK
+    string owner FK
+    string text
+  }
+```
+{:
+  data-title="Example of an entity-relationship diagram"
+  data-description="Table users has primary key username and column fullname. Table posts has primary key postid, foreign key owner and column filename. Table comments has primary key commentid, foreign keys postid and owner, and column text. A user writes zero or more posts and zero or more comments. A post has zero or more comments."
+}
+
+<details markdown="1">
+<summary>Show code</summary>
+
+````markdown
+```mermaid
+erDiagram
+  USERS ||--o{ POSTS : writes
+  USERS ||--o{ COMMENTS : writes
+  POSTS ||--o{ COMMENTS : has
+  USERS {
+    string username PK
+    string fullname
+  }
+  POSTS {
+    int postid PK
+    string owner FK
+    string filename
+  }
+  COMMENTS {
+    int commentid PK
+    int postid FK
+    string owner FK
+    string text
+  }
+```
+{:
+  data-title="Example of an entity-relationship diagram"
+  data-description="Table users has primary key username and column fullname. Table posts has primary key postid, foreign key owner and column filename. Table comments has primary key commentid, foreign keys postid and owner, and column text. A user writes zero or more posts and zero or more comments. A post has zero or more comments."
+}
+````
+
+</details>
+
+## Git graphs
+
+_Docs: [https://mermaid.js.org/syntax/gitgraph.html](https://mermaid.js.org/syntax/gitgraph.html)_
+
+```mermaid
+gitGraph
+  commit id: "starter files"
+  branch feature
+  checkout feature
+  commit id: "add login"
+  commit id: "add tests"
+  checkout main
+  commit id: "fix typo"
+  merge feature
+  commit id: "submit" tag: "v1.0"
+```
+{:
+  data-title="Example of a Git graph"
+  data-description="Branch main starts with the commit starter files. Branch feature splits off and adds the commits add login and add tests. Meanwhile main adds the commit fix typo. Feature is then merged into main, followed by the commit submit, tagged v1.0."
+}
+
+<details markdown="1">
+<summary>Show code</summary>
+
+````markdown
+```mermaid
+gitGraph
+  commit id: "starter files"
+  branch feature
+  checkout feature
+  commit id: "add login"
+  commit id: "add tests"
+  checkout main
+  commit id: "fix typo"
+  merge feature
+  commit id: "submit" tag: "v1.0"
+```
+{:
+  data-title="Example of a Git graph"
+  data-description="Branch main starts with the commit starter files. Branch feature splits off and adds the commits add login and add tests. Meanwhile main adds the commit fix typo. Feature is then merged into main, followed by the commit submit, tagged v1.0."
+}
+````
+
+</details>
