@@ -97,6 +97,39 @@ ${FEED} .shorts-body img {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
   transform: rotate(-3deg);
 }
+${FEED} .shorts-meme {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+${FEED} .shorts-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #000;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
+}
+${FEED} .shorts-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 12px;
+}
+${FEED} .shorts-sound {
+  font-size: 18px;
+}
+${FEED} .shorts-cat {
+  width: min(100%, 320px);
+}
+${FEED} .shorts-cat-code {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.65);
+  font-family: monospace;
+}
 ${FEED} .shorts-caption {
   min-height: 52px;
   padding: 12px 64px 0 4px;
@@ -270,6 +303,40 @@ ${FEED} .shorts-end .shorts-frame {
   }
   ${FEED} .is-active .shorts-sticker {
     animation: shorts-wiggle 1.2s ease-in-out infinite alternate;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ${FEED} .cat-paw {
+    animation: shorts-type 0.24s ease-in-out infinite alternate;
+  }
+  ${FEED} .cat-paw-right {
+    animation-delay: -0.24s;
+  }
+  ${FEED} .cat-tail {
+    transform-origin: 172px 150px;
+    animation: shorts-swish 1.4s ease-in-out infinite alternate;
+  }
+  ${FEED} .cat-eyes {
+    transform-origin: 120px 68px;
+    animation: shorts-blink 3s infinite;
+  }
+}
+@keyframes shorts-type {
+  to {
+    transform: translateY(9px);
+  }
+}
+@keyframes shorts-swish {
+  to {
+    transform: rotate(16deg);
+  }
+}
+@keyframes shorts-blink {
+  94% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
   }
 }
 @keyframes shorts-pop {

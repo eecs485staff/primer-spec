@@ -1,13 +1,19 @@
 /** @jsx JSXDom.h */
 import * as JSXDom from 'jsx-dom';
 import { insertPopoverDarkModeStylesOnce } from './utils/popover_dark_mode_styles';
+import { createKeyboardCat, createRickroll, Meme } from './utils/shorts_memes';
 import { playShortsMusic } from './utils/shorts_music';
 import { insertShortsStylesOnce } from './utils/shorts_styles';
-import { Short, splitIntoShorts } from './utils/split_into_shorts';
+import { splitIntoShorts } from './utils/split_into_shorts';
 
 const TOGGLE_ID = 'primer-spec-april-fools-shorts-toggle';
 const POPOVER_ID = 'primer-spec-april-fools-shorts-popover';
 const FEED_ID = 'primer-spec-april-fools-shorts';
+
+type CardContent = Omit<Meme, 'onVisibilityChange'> & {
+  /** The ID to jump to in the spec, for cards that come from it. */
+  anchor?: string;
+};
 
 // Our own "short video" icon: a play button in an upright frame.
 const SHORTS_ICON = (
@@ -129,26 +135,56 @@ function openShorts() {
   }
   insertShortsStylesOnce();
 
-  const shorts = splitIntoShorts(content);
   const returnFocusTo = document.activeElement as HTMLElement | null;
   const previousOverflow = document.documentElement.style.overflow;
 
+  let musicWanted = false;
+  let videoOnScreen = false;
   let stopMusic: null | (() => void) = null;
-  const toggleMusic = (button: HTMLButtonElement) => {
-    if (stopMusic) {
+  const updateMusic = () => {
+    const shouldPlay = musicWanted && !videoOnScreen;
+    if (shouldPlay && !stopMusic) {
+      stopMusic = playShortsMusic();
+    } else if (!shouldPlay && stopMusic) {
       stopMusic();
       stopMusic = null;
-    } else {
-      stopMusic = playShortsMusic();
     }
-    const playing = stopMusic != null;
-    button.setAttribute('aria-label', playing ? 'Mute' : 'Play music');
+  };
+  const toggleMusic = (button: HTMLButtonElement) => {
+    musicWanted = !musicWanted;
+    updateMusic();
+    button.setAttribute('aria-label', musicWanted ? 'Mute' : 'Play music');
     button.replaceChildren(
-      <i class={playing ? 'fas fa-volume-up' : 'fas fa-volume-mute'} />,
+      <i class={musicWanted ? 'fas fa-volume-up' : 'fas fa-volume-mute'} />,
     );
   };
 
-  const close = (anchor?: string) => {
+  // The spec's cards, with a couple of interruptions.
+  const rickroll = createRickroll();
+  const contents: CardContent[] = splitIntoShorts(content).map((short, i) => {
+    const [hook, sticker] = HOOKS[i % HOOKS.length];
+    return {
+      title: short.heading || document.title,
+      hook,
+      sticker,
+      anchor: short.anchor,
+      body: (
+        <div class="shorts-body markdown-body">
+          {short.blocks.map(copyBlock)}
+        </div>
+      ) as HTMLElement,
+    };
+  });
+  contents.splice(Math.ceil(contents.length / 2), 0, rickroll);
+  contents.push(createKeyboardCat());
+  const cards = contents.map(
+    (card, i) => renderCard(card, i, contents.length, close) as HTMLElement,
+  );
+  const rickrollCard = cards[contents.indexOf(rickroll)];
+
+  const close = (anchor?: string | null) => {
+    observer?.disconnect();
+    rickroll.onVisibilityChange?.(false);
     stopMusic?.();
     feed.remove();
     document.documentElement.style.overflow = previousOverflow;
@@ -213,7 +249,7 @@ function openShorts() {
         </button>
       </div>
       <div class="shorts-scroller" tabIndex={-1}>
-        {shorts.map((short, i) => renderCard(short, i, shorts.length, close))}
+        {cards}
         <section class="shorts-card shorts-end">
           <div class="shorts-frame shorts-theme-0">
             <h2>You’re all caught up 🎉</h2>
@@ -278,56 +314,64 @@ function openShorts() {
   document.addEventListener('keydown', handleKeyDown);
   document.documentElement.style.overflow = 'hidden';
   document.body.appendChild(feed);
-  animateCardsInView(scroller);
+  const observer = watchCardsInView(scroller, (card, visible) => {
+    if (card === rickrollCard) {
+      videoOnScreen = visible;
+      rickroll.onVisibilityChange?.(visible);
+      updateMusic();
+    }
+  });
   scroller.focus();
 }
 
 /** Mark the card on screen, so that its content pops in. */
-function animateCardsInView(scroller: HTMLElement) {
+function watchCardsInView(
+  scroller: HTMLElement,
+  onChange: (card: Element, visible: boolean) => void,
+): IntersectionObserver | null {
   if (typeof window.IntersectionObserver !== 'function') {
-    return;
+    return null;
   }
   const observer = new IntersectionObserver(
     (entries) =>
-      entries.forEach((entry) =>
-        entry.target.classList.toggle('is-active', entry.isIntersecting),
-      ),
+      entries.forEach((entry) => {
+        // An entry can report a sliver of a card as intersecting.
+        const visible = entry.intersectionRatio >= 0.6;
+        entry.target.classList.toggle('is-active', visible);
+        onChange(entry.target, visible);
+      }),
     { root: scroller, threshold: 0.6 },
   );
   for (const card of scroller.children) {
     observer.observe(card);
   }
+  return observer;
 }
 
 function renderCard(
-  short: Short,
+  card: CardContent,
   index: number,
   total: number,
-  close: (anchor?: string) => void,
+  close: (anchor?: string | null) => void,
 ) {
   // Made-up, but the same every time.
   let likes = ((index + 3) * 7919) % 9000;
   const likeCount = <span>{formatCount(likes)}</span>;
   const comment = <p class="shorts-comment" role="status" />;
 
-  const [hook, sticker] = HOOKS[index % HOOKS.length];
   return (
     <section class="shorts-card" aria-label={`${index + 1} of ${total}`}>
       <div class={`shorts-frame shorts-theme-${index % THEME_COUNT}`}>
         <h2 class="shorts-title">
-          <span>{short.heading || document.title}</span>
+          <span>{card.title}</span>
         </h2>
-        <div class="shorts-middle">
-          <div class="shorts-body markdown-body">
-            {short.blocks.map(copyBlock)}
-          </div>
-        </div>
+        <div class="shorts-middle">{card.body}</div>
         <div class="shorts-caption">
-          <strong>@the.spec</strong> {hook}
+          <strong>@the.spec</strong> {card.hook}
           {comment}
         </div>
         <span class="shorts-sticker" aria-hidden="true">
-          {sticker}
+          {card.sticker}
         </span>
       </div>
       <div class="shorts-actions">
@@ -356,14 +400,16 @@ function renderCard(
           <i class="fas fa-comment" />
           <span>{(index % 40) + 2}</span>
         </button>
-        <button
-          class="tooltipped tooltipped-no-delay tooltipped-w"
-          aria-label="Show in spec"
-          onClick={() => close(short.anchor)}
-        >
-          <i class="fas fa-book-open" />
-          <span>Spec</span>
-        </button>
+        {card.anchor == null ? null : (
+          <button
+            class="tooltipped tooltipped-no-delay tooltipped-w"
+            aria-label="Show in spec"
+            onClick={() => close(card.anchor)}
+          >
+            <i class="fas fa-book-open" />
+            <span>Spec</span>
+          </button>
+        )}
       </div>
     </section>
   );
