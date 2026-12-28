@@ -159,6 +159,20 @@ function openShorts() {
     );
   };
 
+  const close = (anchor?: string | null) => {
+    observer?.disconnect();
+    rickroll.onVisibilityChange?.(false);
+    stopMusic?.();
+    feed.remove();
+    document.documentElement.style.overflow = previousOverflow;
+    document.removeEventListener('keydown', handleKeyDown);
+    if (anchor) {
+      document.getElementById(anchor)?.scrollIntoView();
+    } else {
+      returnFocusTo?.focus();
+    }
+  };
+
   // The spec's cards, with a couple of interruptions.
   const rickroll = createRickroll();
   const contents: CardContent[] = splitIntoShorts(content).map((short, i) => {
@@ -181,20 +195,6 @@ function openShorts() {
     (card, i) => renderCard(card, i, contents.length, close) as HTMLElement,
   );
   const rickrollCard = cards[contents.indexOf(rickroll)];
-
-  const close = (anchor?: string | null) => {
-    observer?.disconnect();
-    rickroll.onVisibilityChange?.(false);
-    stopMusic?.();
-    feed.remove();
-    document.documentElement.style.overflow = previousOverflow;
-    document.removeEventListener('keydown', handleKeyDown);
-    if (anchor) {
-      document.getElementById(anchor)?.scrollIntoView();
-    } else {
-      returnFocusTo?.focus();
-    }
-  };
 
   const feed = (
     <div
