@@ -39,21 +39,21 @@ const COMMENTS = [
   'first!',
   'is this on the exam?',
   'wait, go back',
-  'the autograder did not like this',
+  'tried this. did not work',
   'part 2??',
   'me reading this the night before',
-  'who’s still here after the deadline',
+  'anyone else here at 3am',
 ];
 
 // Clickbait for the captions, and a sticker to go with each.
 const HOOKS = [
-  ['wait for it…', '👀'],
-  ['POV: you said you’d start early', '⏰'],
-  ['nobody is talking about this', '🤫'],
-  ['you NEED to see this part', '🔥'],
-  ['this changed everything', '🤯'],
-  ['save this for later (you won’t)', '📌'],
-  ['the last line is wild', '😳'],
+  ['me pretending i already read this', '👀'],
+  ['you said you’d start early', '⏰'],
+  ['why is there so much text', '🫠'],
+  ['skipped this the first time. big mistake', '😬'],
+  ['my code does not do this', '🔥'],
+  ['reading this with one eye open', '😳'],
+  ['saving this to never open again', '📌'],
 ];
 // Number of color schemes in the styles.
 const THEME_COUNT = 6;
@@ -113,7 +113,7 @@ function togglePopover() {
           <i class="fas fa-times" />
         </button>
         <h4 class="mb-2">April Fools!</h4>
-        <p>Attention span running low? Read this spec as short clips.</p>
+        <p>The whole spec, one short card at a time.</p>
         <button
           class="btn btn-primary"
           onClick={() => {

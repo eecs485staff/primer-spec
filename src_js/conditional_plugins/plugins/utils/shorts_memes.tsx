@@ -44,7 +44,7 @@ export function createRickroll(): Meme {
 
   return {
     title: 'Don’t skip this one',
-    hook: 'the ending will surprise you',
+    hook: 'trust me, watch till the end',
     sticker: '🕺',
     body: (
       <div class="shorts-meme">
