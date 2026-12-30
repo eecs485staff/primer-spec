@@ -25,7 +25,7 @@ describe('Spec Shorts', () => {
     const titles = [...document.querySelectorAll('.shorts-title')].map(
       (title) => title.textContent?.trim(),
     );
-    expect(titles).toEqual(['A', 'Important update', 'B', 'Live footage']);
+    expect(titles).toEqual(['A', 'Don’t skip this one', 'B', 'Live footage']);
 
     click('.shorts-close');
     expect(document.querySelector('.shorts-card')).toBeNull();

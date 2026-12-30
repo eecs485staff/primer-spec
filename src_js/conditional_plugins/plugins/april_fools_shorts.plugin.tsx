@@ -38,7 +38,7 @@ const TOOLTIP_CLASSES = ['tooltipped', 'tooltipped-no-delay'];
 const COMMENTS = [
   'first!',
   'is this on the exam?',
-  'wait, it’s due WHEN?',
+  'wait, go back',
   'the autograder did not like this',
   'part 2??',
   'me reading this the night before',
@@ -48,7 +48,7 @@ const COMMENTS = [
 // Clickbait for the captions, and a sticker to go with each.
 const HOOKS = [
   ['wait for it…', '👀'],
-  ['POV: it’s due at 11:59pm', '⏰'],
+  ['POV: you said you’d start early', '⏰'],
   ['nobody is talking about this', '🤫'],
   ['you NEED to see this part', '🔥'],
   ['this changed everything', '🤯'],

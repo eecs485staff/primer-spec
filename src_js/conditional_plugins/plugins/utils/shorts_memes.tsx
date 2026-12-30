@@ -43,8 +43,8 @@ export function createRickroll(): Meme {
   ) as HTMLButtonElement;
 
   return {
-    title: 'Important update',
-    hook: 'the staff recorded a message for you',
+    title: 'Don’t skip this one',
+    hook: 'the ending will surprise you',
     sticker: '🕺',
     body: (
       <div class="shorts-meme">
@@ -121,7 +121,7 @@ export function createKeyboardCat(): Meme {
 
   return {
     title: 'Live footage',
-    hook: 'me starting the project at 11:58pm',
+    hook: 'me, finally getting started',
     sticker: '⌨️',
     body,
   };
