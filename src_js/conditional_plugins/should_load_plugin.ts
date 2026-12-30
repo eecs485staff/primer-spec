@@ -1,6 +1,13 @@
 import { isTodayInRange, Month } from './utils/date_utils';
 import { printEnablingURLToConsole } from './utils/print_enabling_url_to_console';
 
+// A different April Fools joke each year, in this order, starting in 2027.
+const APRIL_FOOLS_ROTATION = [
+  'april_fools_shorts',
+  'april_fools_star_wars',
+  'april_fools_languages',
+];
+
 export function shouldLoadPlugin(pluginId: string): boolean {
   if (window.PrimerSpecConfig.disableJokes) {
     return false;
@@ -32,44 +39,21 @@ export function shouldLoadPlugin(pluginId: string): boolean {
         { month: Month.NOVEMBER, date: 5 },
       );
 
-    case 'april_fools_languages':
-      // Enable April Fools Language joke only on even years
-      if (new Date().getFullYear() % 2 === 0) {
+    case 'april_fools_shorts':
+      if (!isAprilFoolsJokeOfTheYear(pluginId)) {
         break;
       }
-      // Console message if we are *just* past the April Fools end-date.
-      // From April 4 until April 13.
-      if (
-        isTodayInRange(
-          { month: Month.APRIL, date: 4 },
-          { month: Month.APRIL, date: 13 },
-        )
-      ) {
-        printEnablingURLToConsole(
-          pluginId,
-          "🤫 Psst... It's well past April Fools, but you can re-enable the April Fools Language prank by clicking this url:",
-        );
+      printAprilFoolsURLIfJustPast(pluginId, 'Spec Shorts');
+      return shouldShowAprilFoolsPlugin();
+
+    case 'april_fools_languages':
+      if (!isAprilFoolsJokeOfTheYear(pluginId)) {
+        break;
       }
+      printAprilFoolsURLIfJustPast(pluginId, 'Language');
       return shouldShowAprilFoolsPlugin();
 
     case 'april_fools_star_wars':
-      // Enable April Fools Star Wars joke only on odd years
-      if (new Date().getFullYear() % 2 === 1) {
-        break;
-      }
-      // Console message if we are *just* past the April Fools end-date.
-      // From April 4 until April 13.
-      if (
-        isTodayInRange(
-          { month: Month.APRIL, date: 4 },
-          { month: Month.APRIL, date: 13 },
-        )
-      ) {
-        printEnablingURLToConsole(
-          pluginId,
-          "🤫 Psst... It's well past April Fools, but you can re-enable the April Fools Star Wars prank by clicking this url:",
-        );
-      }
       // SPECIAL CASE: Enable the Star Wars joke every year around May 4
       if (
         isTodayInRange(
@@ -79,7 +63,10 @@ export function shouldLoadPlugin(pluginId: string): boolean {
       ) {
         return true;
       }
-      // Otherwise, check if it's April Fools
+      if (!isAprilFoolsJokeOfTheYear(pluginId)) {
+        break;
+      }
+      printAprilFoolsURLIfJustPast(pluginId, 'Star Wars');
       return shouldShowAprilFoolsPlugin();
   }
   return false;
@@ -93,6 +80,29 @@ function pluginForceEnableOption(pluginId: string): boolean | null {
     return match[1] === '1';
   }
   return null;
+}
+
+function isAprilFoolsJokeOfTheYear(pluginId: string) {
+  const { length } = APRIL_FOOLS_ROTATION;
+  const yearsSince2027 = new Date().getFullYear() - 2027;
+  const index = ((yearsSince2027 % length) + length) % length;
+  return APRIL_FOOLS_ROTATION[index] === pluginId;
+}
+
+// Console message if we are *just* past the April Fools end-date.
+// From April 4 until April 13.
+function printAprilFoolsURLIfJustPast(pluginId: string, prankName: string) {
+  if (
+    isTodayInRange(
+      { month: Month.APRIL, date: 4 },
+      { month: Month.APRIL, date: 13 },
+    )
+  ) {
+    printEnablingURLToConsole(
+      pluginId,
+      `🤫 Psst... It's well past April Fools, but you can re-enable the April Fools ${prankName} prank by clicking this url:`,
+    );
+  }
 }
 
 function shouldShowAprilFoolsPlugin() {
