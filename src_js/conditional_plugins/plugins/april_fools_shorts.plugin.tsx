@@ -189,7 +189,8 @@ function openShorts() {
       ) as HTMLElement,
     };
   });
-  contents.splice(Math.ceil(contents.length / 2), 0, rickroll);
+  // Early enough that most readers come across it.
+  contents.splice(2, 0, rickroll);
   contents.push(createKeyboardCat());
   const cards = contents.map(
     (card, i) => renderCard(card, i, contents.length, close) as HTMLElement,

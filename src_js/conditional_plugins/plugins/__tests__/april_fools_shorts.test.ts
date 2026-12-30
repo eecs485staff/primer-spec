@@ -15,7 +15,7 @@ describe('Spec Shorts', () => {
         </div>
       </header>
       <main id="primer-spec-preact-main-content">
-        <h1 id="a">A</h1><p>one</p><h2 id="b">B</h2><p>two</p>
+        <h1 id="a">A</h1><p>one</p><h2 id="b">B</h2><p>two</p><h2 id="c">C</h2><p>three</p>
       </main>`;
 
     await AprilFoolsShortsPlugin();
@@ -25,7 +25,13 @@ describe('Spec Shorts', () => {
     const titles = [...document.querySelectorAll('.shorts-title')].map(
       (title) => title.textContent?.trim(),
     );
-    expect(titles).toEqual(['A', 'Don’t skip this one', 'B', 'Live footage']);
+    expect(titles).toEqual([
+      'A',
+      'B',
+      'Don’t skip this one',
+      'C',
+      'Live footage',
+    ]);
 
     click('.shorts-close');
     expect(document.querySelector('.shorts-card')).toBeNull();
