@@ -17,6 +17,8 @@ export type InlineButtonPropsType = {
   sparkle?: boolean;
   onClick?: () => void;
   ariaLabel?: string;
+  /** The side on which to show `ariaLabel` as a tooltip. */
+  tooltip?: 'e' | 'w';
 };
 
 export default function InlineButton(
@@ -25,9 +27,12 @@ export default function InlineButton(
   return (
     <Hoverable floatRight={props.floatRight}>
       <button
-        class={clsx('btn-link primer-spec-hoverable no-print', {
-          'primer-spec-has-sparkle': props.sparkle,
-        })}
+        class={clsx(
+          'btn-link primer-spec-hoverable no-print',
+          props.tooltip &&
+            `tooltipped tooltipped-no-delay tooltipped-${props.tooltip}`,
+          { 'primer-spec-has-sparkle': props.sparkle },
+        )}
         onClick={
           props.onClick
             ? (event) => {

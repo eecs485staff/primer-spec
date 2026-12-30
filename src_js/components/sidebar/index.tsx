@@ -132,6 +132,7 @@ export default function Sidebar(props: SidebarProps): h.JSX.Element {
             floatRight
             onClick={saveScrollPositionThenToggleSidebar}
             ariaLabel="Close navigation pane"
+            tooltip="w"
           />
         </h2>
         <br />
