@@ -39,21 +39,21 @@ const COMMENTS = [
   'first!',
   'is this on the exam?',
   'wait, go back',
-  'tried this. did not work',
+  'bookmarked',
   'part 2??',
-  'me reading this the night before',
-  'anyone else here at 3am',
+  'this helped, thanks',
+  'who else is taking notes',
 ];
 
 // Clickbait for the captions, and a sticker to go with each.
 const HOOKS = [
-  ['me pretending i already read this', '👀'],
-  ['you said you’d start early', '⏰'],
-  ['why is there so much text', '🫠'],
-  ['skipped this the first time. big mistake', '😬'],
-  ['my code does not do this', '🔥'],
-  ['reading this with one eye open', '😳'],
-  ['saving this to never open again', '📌'],
+  ['this part is pretty good', '👀'],
+  ['reading this one with snacks', '🍿'],
+  ['ok this is actually useful', '💡'],
+  ['new favorite paragraph', '😍'],
+  ['taking notes on this one', '📝'],
+  ['one more, then a snack break', '☕'],
+  ['saving this one for later', '📌'],
 ];
 // Number of color schemes in the styles.
 const THEME_COUNT = 6;
@@ -253,7 +253,7 @@ function openShorts() {
         <section class="shorts-card shorts-end">
           <div class="shorts-frame shorts-theme-0">
             <h2>You’re all caught up 🎉</h2>
-            <p>Now go read the actual spec.</p>
+            <p>The full spec has all the details.</p>
             <button class="btn" onClick={() => close()}>
               Back to the spec
             </button>

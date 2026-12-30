@@ -121,7 +121,7 @@ export function createKeyboardCat(): Meme {
 
   return {
     title: 'Live footage',
-    hook: 'me, finally getting started',
+    hook: 'meet my project partner',
     sticker: '⌨️',
     body,
   };
