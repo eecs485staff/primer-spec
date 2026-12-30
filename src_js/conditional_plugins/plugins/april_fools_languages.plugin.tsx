@@ -47,6 +47,7 @@ function insertLanguageToggleIfNeeded() {
   settingsToggleButtonContainer.prepend(languageToggle);
 
   const languageToggleBtn = languageToggle.querySelector('button');
+  languageToggleBtn?.setAttribute('aria-label', 'Change language');
   languageToggleBtn?.addEventListener('click', () => toggleLanguagePopover());
 }
 

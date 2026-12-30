@@ -11,7 +11,7 @@ export const TASK_LIST_STORAGE_COUNT_KEY = `${TASK_LIST_STORAGE_PREFIX}_count`;
  * @param mainElRef A ref to the `<main>` element from MainContent
  */
 export default function useTaskListCheckboxes(
-  mainElRef: RefObject<HTMLElement>,
+  mainElRef: RefObject<HTMLElement | null>,
 ): () => void {
   if (!mainElRef.current) {
     throw new Error(

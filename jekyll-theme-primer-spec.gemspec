@@ -23,9 +23,10 @@ Gem::Specification.new do |s|
   s.add_runtime_dependency 'jekyll-github-metadata', '2.13'
   s.add_runtime_dependency 'jekyll-seo-tag', '~> 2.0'
   s.add_runtime_dependency 'jekyll-default-layout'
-  s.add_development_dependency 'html-proofer', '~> 3.0'
-  s.add_development_dependency 'rubocop', '~> 0.50'
-  s.add_development_dependency 'w3c_validators'
+  # logger 1.6.0 breaks Jekyll 3.x ("undefined method `[]' for nil" in
+  # Logger#level). Fixed in 1.6.1. Context: #266
+  s.add_runtime_dependency 'logger', '!= 1.6.0'
+  s.add_development_dependency 'html-proofer', '~> 5.0'
 
   s.required_ruby_version = '> 2.4'
 end

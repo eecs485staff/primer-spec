@@ -1,6 +1,6 @@
 import { h } from 'preact';
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'preact/hooks';
-import clsx from 'clsx';
+import { clsx } from 'clsx';
 import Config from '../../Config';
 import { usePrintInProgress } from '../../utils/hooks/print';
 import useTaskListCheckboxes from './useTaskListCheckboxes';
@@ -62,14 +62,8 @@ export default function MainContent({
     default:
       should_use_dark_mode = false;
   }
-  if (
-    currentSubthemeName === 'xcode-civic' ||
-    currentSubthemeName === 'spooky'
-  ) {
+  if (currentSubthemeName === 'spooky') {
     should_use_dark_mode = true;
-  }
-  if (is_print_in_progress) {
-    should_use_dark_mode = false;
   }
   const mermaidDiagramsEffect = useCallback(useMermaidDiagrams, [innerHTML]);
   useEffect(() => {

@@ -15,12 +15,12 @@ export default function InlineButton(props: PropsType): h.JSX.Element {
     <Hoverable floatRight={props.floatRight}>
       <a
         href={props.href ?? '#primer-spec-top'}
-        class="primer-spec-hoverable no-print"
+        class="primer-spec-hoverable no-print tooltipped tooltipped-no-delay tooltipped-e"
         onClick={
           props.onClick
             ? (event) => {
                 event.preventDefault();
-                props.onClick && props.onClick();
+                props.onClick?.();
               }
             : undefined
         }

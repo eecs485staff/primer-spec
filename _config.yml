@@ -41,12 +41,15 @@ exclude:
   - node_modules
   - script
   - src_js
-  - .eslintrc
+  - eslint.config.cjs
+  - jest.mjs-transform.js
+  - CLAUDE.md
   - .prettierignore
   - .prettierrc
   - '*.yml'
   - '*.lock'
   - '*.config.js'
+  - '*.config.cjs'
   - '*.code-workspace'
   - '*.ts'
   - '*.gem'

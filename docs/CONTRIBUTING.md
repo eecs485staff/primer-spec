@@ -78,25 +78,38 @@ Read the [Dev Onboarding](DEV_README.md) doc to familiarize yourself with the or
 
 ### Bootstrap your local environment
 
-1. Ensure that you have a version of Ruby later than 2.4.0. If you're on a Mac, you may need to run `brew install ruby` first.
+1. Install Ruby 4.0 (see `.ruby-version`; CI uses the same file). If you use a version manager such as chruby, rbenv or mise, it will pick the version up automatically. On a Mac with Homebrew, `brew install ruby` provides a recent Ruby.
 
-2. Ensure that you have [NodeJS](https://nodejs.org/en/download/package-manager/) installed.
+2. Install [Node.js](https://nodejs.org/en/download/package-manager/) 24 LTS (see `.nvmrc`). If you use nvm, run `nvm install` and `nvm use` in the repository. Node.js 22.14 or newer is required.
 
 3. Run `script/bootstrap`.
 
    ```console
    $ ruby --version
-   ruby 2.6.1p33 (2019-01-30 revision 66950) [x86_64-darwin18]
+   ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin24]
    $ pwd
    /seshrs/primer-spec
    $ ./script/bootstrap
    ```
 
+   `script/bootstrap` uses `npm ci` to install the JavaScript dependencies recorded in `package-lock.json`. Commit updates to `package.json` and its lockfile together. The script also enables the repository's Git hooks.
+
 4. Run `script/server` to begin the Jekyll server. By default, the site is served at http://localhost:4000/. (It monitors changes you make to most theme files and automatically rebuilds the website.)
 
 ### Run tests
 
-The theme contains a minimal test suite, to ensure a site with the theme would build successfully. To run the tests, simply run `script/cibuild`. You'll need to run `script/bootstrap` once before the test script will work.
+Run `npm test` (or `script/cibuild`) after `script/bootstrap`. This checks formatting, ESLint, TypeScript types, Jest tests, the production JavaScript bundle, and the Jekyll build and HTML validation. HTML validation uses the W3C service and requires network access.
+
+For individual checks:
+
+- `npm run format` formats TypeScript, TSX, and theme SCSS using the locally installed Prettier version.
+- `npm run format:check` checks the same files without changing them.
+- `npm run lint` checks source code with ESLint's flat configuration in `eslint.config.cjs`.
+- `npm run typecheck` checks TypeScript without emitting files.
+- `npm run test:js -- --runInBand` runs the JavaScript tests.
+- `npm run build:js` builds the production bundle.
+
+ESLint stays on version 9 while `eslint-config-preact` requires it, and TypeScript stays on version 6.0 because `typescript-eslint` (<6.1) and `ts-jest` (<7) don't support TypeScript 7 yet, and `ts-loader` 10 requires it (so `ts-loader` stays on 9). Check peer dependencies before upgrading either to a new major version.
 
 ### Adding new subthemes
 
@@ -105,7 +118,7 @@ Primer spec allows website visitors to change the appearance of the website by s
 To create a new subtheme:
 
 - Create the file `src_js/subthemes/definitions/<name>.theme.ts`. Take inspiration from the structure of other subthemes in that directory.
-- Import and add your subtheme to the default export of [`src_js/subthemes/index.ts`](https://github.com/eecs485staff/primer-spec/blob/b93df3bf257082983c00d09e246b8046463de1a7/src_js/subthemes/index.ts). Follow the structure of other imports in the module.
+- Import and register your subtheme in [`src_js/subthemes/RegisteredSubthemes.ts`](https://github.com/eecs485staff/primer-spec/blob/develop/src_js/subthemes/RegisteredSubthemes.ts). Follow the structure of the other imports and entries in the module.
 - Ensure that your changes work well on mobile! Use browser developer tools to verify this before creating a Pull Request on GitHub.
 
 _Pro tip: Upload screenshots of the new subtheme to make it easier to review your Pull Request._

@@ -35,7 +35,7 @@ const default_theme_vars: SubthemeDefinitionType = {
 
     ...common_dark_theme_colors,
 
-    rouge_theme: 'monokai',
+    rouge_theme: 'github-dark',
   },
 };
 

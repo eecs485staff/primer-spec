@@ -46,6 +46,7 @@ function insertToggleIfNeeded() {
   settingsToggleButtonContainer.prepend(toggle);
 
   const toggleBtn = toggle.querySelector('button');
+  toggleBtn?.setAttribute('aria-label', 'Star Wars mode');
   toggleBtn?.addEventListener('click', () => togglePopover());
 }
 
@@ -520,7 +521,7 @@ try {
       },
     }),
   );
-} catch (e) {}
+} catch {}
 
 const wheelOpt = supportsPassive ? { passive: false } : false;
 const wheelEvent =

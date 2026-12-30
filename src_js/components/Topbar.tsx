@@ -1,6 +1,6 @@
 import { h } from 'preact';
 import { useLayoutEffect, useRef } from 'preact/hooks';
-import clsx from 'clsx';
+import { clsx } from 'clsx';
 import IconType from './common/IconType';
 import InlineButton, { InlineLinkButton } from './common/InlineButton';
 import Config from '../Config';
@@ -14,6 +14,8 @@ type PropsType = {
   isSmallScreen: boolean;
   showSidebarToggle: boolean;
   showSettingsToggle: boolean;
+  /** Mark the settings toggle with a sparkle (new themes are available). */
+  showSettingsSparkle?: boolean;
   sidebarShown: boolean;
   settingsShown: boolean;
   onActiveSectionOffsetChange: (height: number) => void;
@@ -46,6 +48,7 @@ export default function Topbar(props: PropsType): h.JSX.Element {
           icon={IconType.SIDEBAR}
           onClick={props.onToggleSidebar}
           ariaLabel={'Open navigation pane'}
+          tooltip="e"
         />
       </div>
     );
@@ -75,9 +78,19 @@ export default function Topbar(props: PropsType): h.JSX.Element {
       <div id={SETTINGS_TOGGLE_ID} class={TOPBAR_BUTTON_CLASSNAME}>
         <InlineButton
           icon={props.settingsShown ? IconType.CLOSE : IconType.SETTINGS}
+          // The gear and close icons have different widths; keep the toggle
+          // from changing size so the buttons beside it (and the cursor)
+          // stay put when settings open and close.
+          fixedWidthIcon
+          tooltip="w"
           onClick={props.onToggleSettings}
+          sparkle={props.showSettingsSparkle && !props.settingsShown}
           ariaLabel={
-            props.settingsShown ? 'Close settings pane' : 'Open settings pane'
+            props.settingsShown
+              ? 'Close settings pane'
+              : props.showSettingsSparkle
+                ? 'Open settings pane (new color themes available)'
+                : 'Open settings pane'
           }
         />
       </div>

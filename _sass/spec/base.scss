@@ -24,6 +24,22 @@ $INFO_BORDER_COLOR: rgba(4, 66, 137, 0.2);
 
 // For students printing out the spec, don't print the sidebar and icons.
 @media print {
+  #primer-spec-preact-main-content {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-top: 0 !important;
+    position: static !important;
+    overflow: visible !important;
+  }
+
+  .primer-spec-settings-container {
+    display: none !important;
+  }
+
+  .primer-spec-mermaid-screen {
+    display: none !important;
+  }
+
   .no-print,
   .no-print * {
     display: none !important;
@@ -42,6 +58,12 @@ $INFO_BORDER_COLOR: rgba(4, 66, 137, 0.2);
     overflow: visible !important;
     white-space: pre-wrap !important;
     word-wrap: break-all !important;
+  }
+}
+
+@media screen {
+  .primer-spec-mermaid-print {
+    display: none !important;
   }
 }
 
@@ -241,6 +263,19 @@ $INFO_BORDER_COLOR: rgba(4, 66, 137, 0.2);
     }
   }
 
+  // A page with no headings has nothing to expand, so hide its arrow. The
+  // arrow keeps its space, to stay aligned with the other pages.
+  details > &-sitemap-empty {
+    cursor: default;
+
+    &::marker {
+      color: transparent;
+    }
+    &::-webkit-details-marker /* Safari */ {
+      visibility: hidden;
+    }
+  }
+
   details > &-sitemap-external {
     // Don't include a list item icon for external links.
     // Based on: https://stackoverflow.com/a/66814239
@@ -380,7 +415,7 @@ div[class^='primer-spec-toc-'],
   overflow: auto;
 
   .primer-spec-brand a {
-    color: rgb(170, 167, 167);
+    color: var(--main-blockquote-text-color);
     font-size: small;
   }
 
@@ -393,7 +428,9 @@ div[class^='primer-spec-toc-'],
     &-container {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-around;
+      // Not `space-around`: it spreads a partially-filled last row (for
+      // instance, when there are five themes) into widely-spaced items.
+      justify-content: center;
     }
 
     &-box {
@@ -483,6 +520,19 @@ h6 {
   }
 }
 
+// Themes with a dark sidebar can give the sidebar's icons their own color,
+// since --main-link-color is also used on the (possibly light) main page.
+.primer-spec-sidebar .primer-spec-hoverable {
+  color: var(--sidebar-icon-color, var(--main-link-color)) !important;
+}
+
+// Opening the settings pane hides the (usually long) main content, which can
+// remove the page's scrollbar and widen the viewport. Reserve the scrollbar's
+// space so the fixed topbar buttons don't shift sideways when that happens.
+html {
+  scrollbar-gutter: stable;
+}
+
 // Add fancy background colors for the entire page.
 body,
 .markdown-body,
@@ -552,7 +602,9 @@ body,
   }
 
   kbd {
-    color: var(--tt-text-color, #24292f);
+    // Pair the text color with the background it sits on. (--tt-text-color is
+    // for tooltips, which can have a different background.)
+    color: var(--main-table-pre-text-color, #24292f);
     background-color: var(--main-table-pre-bg-color, #f6f8fa);
     border: solid 1px var(--kbd-border-color);
     border-bottom-color: var(--kbd-border-color);
@@ -574,6 +626,16 @@ body,
       content: ']';
     }
   }
+}
+
+// Underline links in the page content, so that they don't rely on color alone
+// to stand out from the surrounding text (WCAG 1.4.1, "Use of Color").
+// Heading permalink icons (".anchor"), buttons (".btn") and the like are left
+// alone.
+.markdown-body a[href]:not(.anchor):not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
 }
 
 // The dotted underline underneath abbreviations are really close to the
@@ -753,6 +815,11 @@ div.primer-spec-callout {
     border-color: var(--code-block-border-color);
     background-color: var(--code-block-bg-color);
 
+    @media screen {
+      // Leave room below the last line for overlay horizontal scrollbars.
+      padding-bottom: 16px;
+    }
+
     tr {
       color: var(--code-block-default-color);
       background-color: var(--code-block-bg-color);
@@ -808,8 +875,8 @@ div.primer-spec-callout {
       background-color: var(--code-block-button-bg-color);
       border: 1px solid var(--code-block-button-border-color);
       border-radius: 6px;
-      box-shadow: var(--code-block-button-shadow),
-        var(--code-block-button-shadow-inset);
+      box-shadow:
+        var(--code-block-button-shadow), var(--code-block-button-shadow-inset);
       transition: 0.1s;
       transition-property: color, background-color, border-color;
       &:hover {
@@ -819,7 +886,9 @@ div.primer-spec-callout {
     }
   }
 
-  &:hover .primer-spec-zeroclipboard-container {
+  &:hover .primer-spec-zeroclipboard-container,
+  // Keep the copy button reachable for keyboard users
+  .primer-spec-zeroclipboard-container:focus-within {
     opacity: 1;
   }
 }
@@ -846,6 +915,27 @@ div.primer-spec-callout {
     color: var(--tooltip-color);
     background-color: var(--tooltip-background-color);
     border-color: var(--tooltip-background-color);
+  }
+}
+
+.tooltipped-e:hover,
+.tooltipped-e:focus {
+  &::before {
+    color: var(--tooltip-background-color);
+    border-right-color: var(--tooltip-background-color);
+  }
+  &::after {
+    color: var(--tooltip-color);
+    background-color: var(--tooltip-background-color);
+    border-color: var(--tooltip-background-color);
+  }
+}
+
+// Without a mouse, the tooltips of these buttons would stay up after a tap.
+@media (hover: none) {
+  .primer-spec-hoverable.tooltipped::before,
+  .primer-spec-hoverable.tooltipped::after {
+    display: none !important;
   }
 }
 
@@ -898,4 +988,166 @@ $color-mode-opposites: (
       display: none;
     }
   }
+}
+
+// A small, temporary "new" marker (see components/common/Sparkle.tsx): a star
+// that gives one quick turn, with a smaller star twinkling beside it. Both then
+// fade away for several seconds before reappearing, and after about a minute
+// the motion stops for good, with the stars hidden. Keeping the motion short
+// and infrequent makes it noticeable without being distracting. The marker
+// itself goes away when the user opens Settings or after a few page loads (see
+// newThemesBadge.ts). Everything stays inside this box so nothing is clipped at
+// the page edge.
+.primer-spec-sparkle {
+  display: inline-block;
+  position: relative;
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.25em;
+  color: #e3a008; // Decorative gold.
+  pointer-events: none;
+}
+
+.primer-spec-sparkle-star {
+  position: absolute;
+  fill: currentColor;
+  transform-origin: 50% 50%;
+}
+
+// Seven 8s cycles is just under a minute. `both` keeps the stars hidden before
+// the first cycle starts and after the last one ends.
+.primer-spec-sparkle-main {
+  bottom: 0;
+  left: 0;
+  width: 75%;
+  height: 75%;
+  animation: primer-spec-sparkle-turn 8s ease-in-out 7 both;
+}
+
+.primer-spec-sparkle-a {
+  top: 0;
+  right: 0;
+  width: 40%;
+  height: 40%;
+  animation: primer-spec-sparkle-twinkle 8s ease-in-out 7 both;
+}
+
+// Each cycle: grow in and turn (about 1s), hold briefly, fade out, then stay
+// hidden for the remaining ~5s.
+@keyframes primer-spec-sparkle-turn {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(0deg);
+  }
+  6% {
+    opacity: 1;
+    transform: scale(1.15) rotate(90deg);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+  20%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6) rotate(180deg);
+  }
+}
+
+@keyframes primer-spec-sparkle-twinkle {
+  0%,
+  4% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1) rotate(60deg);
+  }
+  16%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(120deg);
+  }
+}
+
+// A persistent sparkle never rests: the main star spins steadily while
+// pulsing, and the small star twinkles back and forth, with no pause between
+// cycles. That's fine here because whatever shows it takes it away when it is no
+// longer relevant. (A four-point star looks the same every 90 degrees, so each
+// 2s cycle turns a quarter-turn and the loop is seamless.)
+.primer-spec-sparkle-persistent {
+  .primer-spec-sparkle-main {
+    animation: primer-spec-sparkle-spin-persistent 2s linear infinite;
+  }
+
+  .primer-spec-sparkle-a {
+    animation: primer-spec-sparkle-twinkle-persistent 2s ease-in-out infinite
+      both;
+  }
+}
+
+@keyframes primer-spec-sparkle-spin-persistent {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.2) rotate(45deg);
+  }
+  100% {
+    transform: scale(1) rotate(90deg);
+  }
+}
+
+@keyframes primer-spec-sparkle-twinkle-persistent {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primer-spec-sparkle-star,
+  .primer-spec-sparkle-persistent .primer-spec-sparkle-star {
+    animation: none;
+  }
+  // Without the animation, the small star would just sit there. (The main star
+  // stays as a static marker, since it never fades out.)
+  .primer-spec-sparkle-a {
+    display: none;
+  }
+}
+
+.primer-spec-has-sparkle {
+  position: relative;
+
+  > .primer-spec-sparkle {
+    // Overlap the icon's upper-right corner without covering it, and stay clear
+    // of the page's top and right edges.
+    position: absolute;
+    top: -0.3em;
+    right: -0.5em;
+    font-size: 0.6em;
+  }
+}
+
+.primer-spec-new-badge {
+  margin-left: 0.35em;
+}
+
+.primer-spec-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

@@ -1,8 +1,11 @@
 module.exports = {
-  preset: 'ts-jest',
   testEnvironment: 'jsdom',
-  transformIgnorePatterns: ['node_modules/?!(jsx-dom)/'],
+  // These dependencies publish ESM; transform them for the CommonJS tests.
+  transformIgnorePatterns: [
+    '/node_modules/(?!jsx-dom/|@sindresorhus/|escape-string-regexp/|preact/)',
+  ],
   transform: {
-    '^.+\\.[tj]s$': 'ts-jest',
+    '^.+\\.mjs$': '<rootDir>/jest.mjs-transform.js',
+    '^.+\\.[tj]sx?$': ['ts-jest', { tsconfig: { module: 'CommonJS' } }],
   },
 };

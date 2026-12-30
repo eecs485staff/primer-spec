@@ -35,18 +35,12 @@ declare type SitemapPageInfoType = {
 
 // eslint-disable-next-line
 declare var mermaid: {
-  mermaidAPI: {
-    initialize(config: {
-      securityLevel?: 'loose' | 'strict' | 'antiscript' | 'sandbox';
-      startOnLoad: boolean;
-      theme: 'default' | 'neutral' | 'forest' | 'dark';
-    }): void;
-    render(
-      id: string,
-      graphDefinition: string,
-      callback: (svgHtml: string) => void,
-    ): string;
-  };
+  initialize(config: { startOnLoad: boolean }): void;
+  render(
+    id: string,
+    graphDefinition: string,
+    options?: { config?: { theme?: 'default' | 'dark' } },
+  ): Promise<{ svg: string }>;
 };
 
 // eslint-disable-next-line
