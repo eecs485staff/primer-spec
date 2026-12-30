@@ -15,7 +15,7 @@ describe('Spec Shorts', () => {
         </div>
       </header>
       <main id="primer-spec-preact-main-content">
-        <h1 id="a">A</h1><p>one</p><h2 id="b">B</h2><p>two</p><h2 id="c">C</h2><p>three</p>
+        <h1 id="a">A</h1><p>one</p><h2 id="b">B</h2><p>two</p><h2 id="c">C</h2><p>three</p><h2 id="d">D</h2><p>four</p><h2 id="e">E</h2><p>five</p>
       </main>`;
 
     await AprilFoolsShortsPlugin();
@@ -30,7 +30,9 @@ describe('Spec Shorts', () => {
       'B',
       'Don’t skip this one',
       'C',
+      'D',
       'Live footage',
+      'E',
     ]);
 
     click('.shorts-close');

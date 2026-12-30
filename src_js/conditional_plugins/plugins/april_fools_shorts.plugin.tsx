@@ -189,9 +189,9 @@ function openShorts() {
       ) as HTMLElement,
     };
   });
-  // Early enough that most readers come across it.
+  // Few readers reach the end, so these go near the top.
   contents.splice(2, 0, rickroll);
-  contents.push(createKeyboardCat());
+  contents.splice(5, 0, createKeyboardCat());
   const cards = contents.map(
     (card, i) => renderCard(card, i, contents.length, close) as HTMLElement,
   );
