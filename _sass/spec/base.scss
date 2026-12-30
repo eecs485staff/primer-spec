@@ -263,6 +263,19 @@ $INFO_BORDER_COLOR: rgba(4, 66, 137, 0.2);
     }
   }
 
+  // A page with no headings has nothing to expand, so hide its arrow. The
+  // arrow keeps its space, to stay aligned with the other pages.
+  details > &-sitemap-empty {
+    cursor: default;
+
+    &::marker {
+      color: transparent;
+    }
+    &::-webkit-details-marker /* Safari */ {
+      visibility: hidden;
+    }
+  }
+
   details > &-sitemap-external {
     // Don't include a list item icon for external links.
     // Based on: https://stackoverflow.com/a/66814239
@@ -902,6 +915,27 @@ div.primer-spec-callout {
     color: var(--tooltip-color);
     background-color: var(--tooltip-background-color);
     border-color: var(--tooltip-background-color);
+  }
+}
+
+.tooltipped-e:hover,
+.tooltipped-e:focus {
+  &::before {
+    color: var(--tooltip-background-color);
+    border-right-color: var(--tooltip-background-color);
+  }
+  &::after {
+    color: var(--tooltip-color);
+    background-color: var(--tooltip-background-color);
+    border-color: var(--tooltip-background-color);
+  }
+}
+
+// Without a mouse, the tooltips of these buttons would stay up after a tap.
+@media (hover: none) {
+  .primer-spec-hoverable.tooltipped::before,
+  .primer-spec-hoverable.tooltipped::after {
+    display: none !important;
   }
 }
 

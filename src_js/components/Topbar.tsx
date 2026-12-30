@@ -49,6 +49,7 @@ export default function Topbar(props: PropsType): h.JSX.Element {
           icon={IconType.SIDEBAR}
           onClick={props.onToggleSidebar}
           ariaLabel={'Open navigation pane'}
+          tooltip="e"
         />
       </div>
     );
@@ -83,6 +84,7 @@ export default function Topbar(props: PropsType): h.JSX.Element {
           // from changing size so the buttons beside it (and the cursor)
           // stay put when settings open and close.
           fixedWidthIcon
+          tooltip="w"
           onClick={props.onToggleSettings}
           sparkle={props.showSettingsSparkle && !props.settingsShown}
           ariaLabel={

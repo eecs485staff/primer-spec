@@ -290,7 +290,7 @@ correct contents for `_config.yml`.
 
 #### `mermaid`: Boolean
 
-Render diagrams using [Mermaid syntax and rendering](https://mermaid-js.github.io/mermaid/#/?id=diagram-types). Defaults to `false`.
+Render diagrams using [Mermaid syntax and rendering](https://mermaid.js.org/intro/). Defaults to `false`.
 
 Here is an example of a MarkDown file with Mermaid diagrams:
 
@@ -320,6 +320,13 @@ graph TD;
 <!-- prettier-ignore-end -->
 
 Check out the [demo](https://eecs485staff.github.io/primer-spec/demo/diagrams.html#mermaid) for inspiration and for links to Mermaid's syntax documentation.
+
+Primer Spec uses Mermaid 13. A few things to know:
+
+- To change how one diagram looks, use `classDef` and `style`. You can also set a [theme](https://mermaid.js.org/config/theming.html) in the diagram's frontmatter, but it then applies in both light and dark mode, and light themes are hard to read in dark mode.
+- Icons (such as `fa:fa-car`) and HTML tags like `<code>` or `<table>` in labels aren't supported. `<br>`, `<b>` and `<i>` work.
+- Side-by-side subgraphs that aren't connected are placed in the order you write them.
+- If a diagram has a syntax error, readers see its source instead.
 
 #### `defaultCodeblockVariant`: CodeblockVariant (String)
 
@@ -432,7 +439,7 @@ To exclude a page from the sitemap, set [`excludeFromSitemap: true`](#excludefro
 
 Primer Spec displays Easter Eggs to students around Halloween and April Fools. The jokes do not interefere with the spec's content without students' explicit consent. (See the [Halloween joke](https://github.com/eecs485staff/primer-spec/pull/157) as an example.)
 
-If you'd prefer for Primer Spec to not render jokes on your website, add the config `disableJokes: false` to the Primer Spec config in `_config.yml`.
+If you'd prefer for Primer Spec to not render jokes on your website, add the config `disableJokes: true` to the Primer Spec config in `_config.yml`.
 
 We hope you'll keep the jokes enabled as a fun way to engage students around these holidays! If you _do_ end up disabling these jokes, we'd appreciate your feedback on why you chose to do so. Please feel free to open an [issue](https://github.com/eecs485staff/primer-spec/issues/new/) or [discussion](https://github.com/eecs485staff/primer-spec/discussions/new) on the Primer Spec repo, and we can follow up there :)
 

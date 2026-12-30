@@ -30,7 +30,7 @@ Here's a demo diagram I created with filename `excalidraw-demo.excalidraw.png`. 
 
 # Mermaid
 
-[Mermaid](https://mermaid-js.github.io/mermaid/#/?id=diagram-types) lets you define diagrams (like flow charts and sequence diagrams) with easy-to-learn Markdown-ish syntax.
+[Mermaid](https://mermaid.js.org/intro/) lets you define diagrams (like flow charts and sequence diagrams) with easy-to-learn Markdown-ish syntax.
 
 This page contains some examples of how you can use Mermaid in your specs!
 
@@ -53,7 +53,7 @@ mermaid: true
 
 Primer Spec allows you to specify _titles_ and _descriptions_ for your diagrams. While they aren't required, we strongly encourage you to specify them since they are the only way a visually-impaired user can understand the content in the diagram.
 
-Specify them by adding `data-title` and `data-decsription` attributes to the diagram. For instance:
+Specify them by adding `data-title` and `data-description` attributes to the diagram. For instance:
 
 ````markdown
 ```mermaid
@@ -68,7 +68,7 @@ All of the demos on this site have titles and descriptions. We hope you'll inclu
 
 ## Flowcharts
 
-_Docs: [https://mermaid-js.github.io/mermaid/#/flowchart](https://mermaid-js.github.io/mermaid/#/flowchart)_
+_Docs: [https://mermaid.js.org/syntax/flowchart.html](https://mermaid.js.org/syntax/flowchart.html)_
 
 ### Basic example
 
@@ -80,7 +80,7 @@ graph TD;
   C-->D;
 ```
 {:
-  data-title="Basic example of a flowcchart"
+  data-title="Basic example of a flowchart"
   data-description="A links to B and C. B and C link to D."
 }
 
@@ -96,25 +96,27 @@ graph TD;
   C-->D;
 ```
 {:
-  data-title="Basic example of a flowcchart"
+  data-title="Basic example of a flowchart"
   data-description="A links to B and C. B links to D. C links to D."
 }
 ````
 
 </details>
 
-### FontAwesome Icons
+### Themes and styles
+
+Diagrams follow the reader's light or dark mode. To highlight individual nodes, use `classDef` (set the text color too, so that it's readable in both modes):
 
 ```mermaid
-flowchart TD
-  B["fa:fa-hand-peace for peace"]
-  B-->C[fa:fa-ban forbidden]
-  B-->D(fa:fa-spinner);
-  B-->E(A fa:fa-camera-retro perhaps?);
+flowchart LR
+  Design --> Build --> Test
+  Test -->|bug found| Build
+  classDef highlight fill:#ffd866,stroke:#8a6d00,color:#000
+  class Test highlight
 ```
 {:
-  data-title="Diagram with font-awesome icons"
-  data-description="B says, 'Peace gesture for peace'. B links to three boxes: C (which says 'forbidden'), D (which has a spinner icon), and E (which says 'a picture perhaps?')."
+  data-title="A flowchart with a highlighted step"
+  data-description="Design links to Build, which links to Test. Test links back to Build when a bug is found. Test is highlighted."
 }
 
 <details markdown="1">
@@ -122,21 +124,25 @@ flowchart TD
 
 ````markdown
 ```mermaid
-flowchart TD
-  B["fa:fa-hand-peace for peace"]
-  B-->C[fa:fa-ban forbidden]
-  B-->D("fa:fa-spinner ");
-  B-->E(A fa:fa-camera-retro perhaps?);
+flowchart LR
+  Design --> Build --> Test
+  Test -->|bug found| Build
+  classDef highlight fill:#ffd866,stroke:#8a6d00,color:#000
+  class Test highlight
 ```
 {:
-  data-title="Diagram with font-awesome icons"
-  data-description="B says, 'Peace gesture for peace'. B links to three boxes: C (which says 'forbidden'), D (which has a spinner icon), and E (which says 'a picture perhaps?')."
+  data-title="A flowchart with a highlighted step"
+  data-description="Design links to Build, which links to Test. Test links back to Build when a bug is found. Test is highlighted."
 }
 ````
 
 </details>
 
-Look for FontAwesome icons on their website: [https://fontawesome.com/search?m=free](https://fontawesome.com/search?m=free)
+You can also pick one of [Mermaid's themes](https://mermaid.js.org/config/theming.html) for a single diagram. It then applies in both light and dark mode, and light themes such as `forest` or `neutral` are hard to read in dark mode.
+
+<div class="primer-spec-callout info" markdown="1">
+Icons (such as `fa:fa-car`) and HTML tags like `<code>` or `<table>` inside diagram labels are **not supported**: they show up as plain text. Simple formatting such as `<br>`, `<b>` and `<i>` works.
+</div>
 
 ### Subgraphs
 
@@ -191,7 +197,7 @@ flowchart TB
 
 ## Sequence Diagrams
 
-_Docs: [https://mermaid-js.github.io/mermaid/#/sequenceDiagram](https://mermaid-js.github.io/mermaid/#/sequenceDiagram)_
+_Docs: [https://mermaid.js.org/syntax/sequenceDiagram.html](https://mermaid.js.org/syntax/sequenceDiagram.html)_
 
 > A Sequence diagram is an interaction diagram that shows how processes operate with one another and in what order.
 
@@ -242,7 +248,7 @@ sequenceDiagram
 
 ## Class diagrams
 
-_Docs: [https://mermaid-js.github.io/mermaid/#/classDiagram](https://mermaid-js.github.io/mermaid/#/classDiagram)_
+_Docs: [https://mermaid.js.org/syntax/classDiagram.html](https://mermaid.js.org/syntax/classDiagram.html)_
 
 > "In software engineering, a class diagram in the Unified Modeling Language (UML) is a type of static structure diagram that describes the structure of a system by showing the system's classes, their attributes, operations (or methods), and the relationships among objects." Wikipedia
 
@@ -311,7 +317,7 @@ classDiagram
 
 ## State diagrams
 
-_Docs: [https://mermaid-js.github.io/mermaid/#/stateDiagram](https://mermaid-js.github.io/mermaid/#/stateDiagram)_
+_Docs: [https://mermaid.js.org/syntax/stateDiagram.html](https://mermaid.js.org/syntax/stateDiagram.html)_
 
 > "A state diagram is a type of diagram used in computer science and related fields to describe the behavior of systems. State diagrams require that the system described is composed of a finite number of states; sometimes, this is indeed the case, while at other times this is a reasonable abstraction." Wikipedia
 
@@ -347,6 +353,114 @@ stateDiagram
 {:
   data-title="Example of a state diagram"
   data-description="From start, move to 'Still' state. From 'Still' state, move to either end or to 'Moving' state. From 'Moving' state, either move back to 'Still' state or to 'Crash' state. From 'Crash' state, move to end."
+}
+````
+
+</details>
+
+## Entity-relationship diagrams
+
+_Docs: [https://mermaid.js.org/syntax/entityRelationshipDiagram.html](https://mermaid.js.org/syntax/entityRelationshipDiagram.html)_
+
+```mermaid
+erDiagram
+  USERS ||--o{ POSTS : writes
+  USERS ||--o{ COMMENTS : writes
+  POSTS ||--o{ COMMENTS : has
+  USERS {
+    string username PK
+    string fullname
+  }
+  POSTS {
+    int postid PK
+    string owner FK
+    string filename
+  }
+  COMMENTS {
+    int commentid PK
+    int postid FK
+    string owner FK
+    string text
+  }
+```
+{:
+  data-title="Example of an entity-relationship diagram"
+  data-description="Table users has primary key username and column fullname. Table posts has primary key postid, foreign key owner and column filename. Table comments has primary key commentid, foreign keys postid and owner, and column text. A user writes zero or more posts and zero or more comments. A post has zero or more comments."
+}
+
+<details markdown="1">
+<summary>Show code</summary>
+
+````markdown
+```mermaid
+erDiagram
+  USERS ||--o{ POSTS : writes
+  USERS ||--o{ COMMENTS : writes
+  POSTS ||--o{ COMMENTS : has
+  USERS {
+    string username PK
+    string fullname
+  }
+  POSTS {
+    int postid PK
+    string owner FK
+    string filename
+  }
+  COMMENTS {
+    int commentid PK
+    int postid FK
+    string owner FK
+    string text
+  }
+```
+{:
+  data-title="Example of an entity-relationship diagram"
+  data-description="Table users has primary key username and column fullname. Table posts has primary key postid, foreign key owner and column filename. Table comments has primary key commentid, foreign keys postid and owner, and column text. A user writes zero or more posts and zero or more comments. A post has zero or more comments."
+}
+````
+
+</details>
+
+## Git graphs
+
+_Docs: [https://mermaid.js.org/syntax/gitgraph.html](https://mermaid.js.org/syntax/gitgraph.html)_
+
+```mermaid
+gitGraph
+  commit id: "starter files"
+  branch feature
+  checkout feature
+  commit id: "add login"
+  commit id: "add tests"
+  checkout main
+  commit id: "fix typo"
+  merge feature
+  commit id: "submit" tag: "v1.0"
+```
+{:
+  data-title="Example of a Git graph"
+  data-description="Branch main starts with the commit starter files. Branch feature splits off and adds the commits add login and add tests. Meanwhile main adds the commit fix typo. Feature is then merged into main, followed by the commit submit, tagged v1.0."
+}
+
+<details markdown="1">
+<summary>Show code</summary>
+
+````markdown
+```mermaid
+gitGraph
+  commit id: "starter files"
+  branch feature
+  checkout feature
+  commit id: "add login"
+  commit id: "add tests"
+  checkout main
+  commit id: "fix typo"
+  merge feature
+  commit id: "submit" tag: "v1.0"
+```
+{:
+  data-title="Example of a Git graph"
+  data-description="Branch main starts with the commit starter files. Branch feature splits off and adds the commits add login and add tests. Meanwhile main adds the commit fix typo. Feature is then merged into main, followed by the commit submit, tagged v1.0."
 }
 ````
 

@@ -21,6 +21,9 @@ export async function loadPlugin(pluginId: string): Promise<Plugin | null> {
     case 'april_fools_star_wars':
       plugin = (await import('./plugins/april_fools_star_wars.plugin')).default;
       break;
+    case 'april_fools_shorts':
+      plugin = (await import('./plugins/april_fools_shorts.plugin')).default;
+      break;
   }
   return plugin;
 }
