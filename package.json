@@ -68,5 +68,12 @@
   "private": true,
   "engines": {
     "node": ">=22.14.0"
+  },
+  "overrides": {
+    "glob@^10": "^14.0.9",
+    "glob@^13": "^14.0.9",
+    "minimatch@^9": "^11.0.31",
+    "minimatch@^10": "^11.0.31",
+    "minimatch@^11": "^11.0.31"
   }
 }
