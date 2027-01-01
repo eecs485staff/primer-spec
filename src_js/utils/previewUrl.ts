@@ -1,3 +1,6 @@
+/** The host that serves PR previews of Primer Spec and of course sites. */
+export const PRIMER_SPEC_PREVIEW_HOSTNAME = 'preview.sesh.rs';
+
 const GITHUB_REPO_REGEX_FROM_PREVIEW_URL =
   /^https:\/\/preview\.sesh\.rs\/previews\/([A-Za-z0-9._-]+)\/([A-Za-z0-9._-]+)\/\d+\/(.*)/;
 

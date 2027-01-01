@@ -1,7 +1,9 @@
 import { Fragment, h } from 'preact';
-import { getProductionUrl } from '../utils/previewUrl';
+import {
+  PRIMER_SPEC_PREVIEW_HOSTNAME,
+  getProductionUrl,
+} from '../utils/previewUrl';
 
-const PRIMER_SPEC_PREVIEW_HOSTNAME = 'preview.sesh.rs';
 const HTML_DIFF_URL = 'https://services.w3.org/htmldiff';
 
 export function PreviewDiffButton() {

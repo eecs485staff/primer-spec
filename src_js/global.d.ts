@@ -14,6 +14,7 @@ declare var PrimerSpecConfig: {
   useLegacyCodeBlocks?: boolean /* DEPRECATED in v1.7.0 */;
   defaultCodeblockVariant?: string;
   disableJokes?: boolean;
+  telemetryUrl?: string | null;
 };
 
 // Other global types
